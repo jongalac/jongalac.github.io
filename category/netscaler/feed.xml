@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Netscaler</title>
+  <link>https://jongalac.github.io/category/netscaler/</link>
+  <atom:link href="https://jongalac.github.io/category/netscaler/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>Securing Citrix Netscaler… The basics!</title>
+    <link>https://jongalac.github.io/2016/02/18/securing-citrix-netscaler-the-basics/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=260</guid>
+    <pubDate>Thu, 18 Feb 2016 05:22:30 +0000</pubDate>
+    <description>While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap. After some digging I normally find it’s […]</description>
+    
+    <content:encoded>
+&lt;p&gt;While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap.&lt;/p&gt;
+&lt;p&gt;After some digging I normally find it&amp;#8217;s due to lack of understanding in the product, a disjoint in the handover from the integrator (if installed by a 3rd party), or the project budget was running out and corners were cut. Maybe it went in as a POC and somehow slipped into production as it was &amp;#8216;working&amp;#8217;. It&amp;#8217;s particularly prevalent in businesses where there is an absence of a dedicated network / security team and the senior &amp;#8216;all rounder&amp;#8217; techs manage the routing, switching and firewalls but aren&amp;#8217;t too sure of the mystical box called Netscaler that someone installed at some point.&lt;/p&gt;
+&lt;p&gt;Regardless of the reasons, it must be a least, somewhat secured!&lt;/p&gt;
+&lt;p&gt;Netscaler is an awesome but complex product, unlike it&amp;#8217;s main competitor, the F5 which is modular, the Netscaler is an all in one, unified system, you just need to license the appliance for the features you need. That also explains why the answers vary when you ask, &amp;#8220;What is a Netscaler?&amp;#8221;&lt;/p&gt;
+&lt;p&gt;&amp;#8220;It&amp;#8217;s a secure access gateway&amp;#8221;, &amp;#8220;it&amp;#8217;s a load balancer&amp;#8221;, &amp;#8220;it&amp;#8217;s an application accelerator&amp;#8221;, &amp;#8220;it&amp;#8217;s an SSL offloader&amp;#8221;&amp;#8230; Well, it&amp;#8217;s all of those things and a whole lot more&amp;#8230;&lt;/p&gt;
+&lt;p&gt;Here are 10 tips I&amp;#8217;ve thrown together that will minimize the attack surface and provide some security for your Netscaler implementation. I recommended further securing the Netscaler as per Citrix best practice but these steps will at least get it somewhat secured in around an hour.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;1.Change the default login! Yes, user: nsroot password: nsroot is left in place way too often.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;2. If running a physical appliance (MPX), ensure it&amp;#8217;s physically secured in a comms room with limited access to the front panel &amp;amp; console port.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;3. Configure role-based access security control (RBAC) for the admins and engineers that require access to the device with named accounts for each.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;4. Configure a low system session timeout for the GUI and CLI. This can be done at user / group level but before going that granular, it can be set globally:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GUI: Navigate to System &amp;gt; Settings, click Set global system parameters, and set the ANY Client Idle Time-out (secs) parameter.&lt;/li&gt;
+&lt;li&gt;CLI: At the command prompt, enter the following command:&lt;br /&gt;
+set system parameter -timeout &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;5. Use HTTPS for GUI management access, disable the HTTP access to the GUI management interface. To do so, run the following command:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;gt; set ns ip  -gui SECUREONLY&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;6. Create a 2048-bit RSA private and public key pair and use the keys for HTTPS and SSH to access NetScaler IP address, instead of using the factory provisioned 512-bit RSA private and public key pair.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;7. Patch it! Ensure the latest security patches and known stable firmware are applied.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;8. Ensure it&amp;#8217;s secured by a firewall and that it&amp;#8217;s management IP is not accessible from the internet.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;9. Configure logging to an external host, there&amp;#8217;s a nice walk through here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;http://support.citrix.com/article/CTX121728&quot; rel=&quot;nofollow&quot;&gt;http://support.citrix.com/article/CTX121728&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;10. Use Access Control Lists (ACLs) so that the Netscaler CLI and GUI is only accessible from controlled management VLANs / network segments.&lt;/p&gt;
+&lt;p&gt;I must stress, you can go much further in securing the Netscaler but the above points are fairly easy to implement and will provide a nice baseline. It should bring some value to those sitting with a wide open, unsecure appliance, and believe me, there&amp;#8217;s plenty of them!&lt;/p&gt;
+&lt;p&gt;Feedback and ideas are welcomed, as always! thanks&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+
+</channel>
+</rss>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Arcserve</title>
+  <link>https://jongalac.github.io/category/arcserve/</link>
+  <atom:link href="https://jongalac.github.io/category/arcserve/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>Arcserve RHA Reverse Scenario (Failback) Considerations &amp; Preperation</title>
+    <link>https://jongalac.github.io/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=542</guid>
+    <pubDate>Fri, 19 Aug 2016 11:36:36 +0000</pubDate>
+    <description>Arcserve RHA (Replication &amp; High Availability) is one of the core products within the Arcserve suite. At a glance, the Arceserve solution is made up of 3 key components: Arcserve Backup – Tape Backups Arcserve UDP / D2D – Disk to Disk Arcserve RHA – Replication &amp; High Availability Having years of experience operating &amp; […]</description>
+    
+    <content:encoded>
+&lt;p&gt;Arcserve RHA (Replication &amp;amp; High Availability) is one of the core products within the Arcserve suite. At a glance, the Arceserve solution is made up of 3 key components:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Arcserve Backup &amp;#8211; Tape Backups&lt;/li&gt;
+&lt;li&gt;Arcserve UDP / D2D &amp;#8211; Disk to Disk&lt;/li&gt;
+&lt;li&gt;Arcserve RHA &amp;#8211; Replication &amp;amp; High Availability&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Having years of experience operating &amp;amp; integrating a range of backup solutions including Commvault, TSM, Symantec &amp;amp; Storagecraft, I&amp;#8217;m no stranger to the trials, tribulations, pain points and chores of the &amp;#8216;backup guy&amp;#8217;. With all that in mind, I have found Arcserve to be a simple and robust solution that&amp;#8217;s fit for the enterprise.&lt;/p&gt;
+&lt;p&gt;I must say at this point, if you have not used Arcserve in many years and happen to be in the market for a new backup / HA solution, it&amp;#8217;s worth a review as a lot has changed. I mention this as some of my clients who are now in love with the product didn&amp;#8217;t have the fondest of memories from back in the day when its was part of Computer Associates.&lt;/p&gt;
+&lt;p&gt;In this this article, I will highlight a couple of a challenges I recently came up against with RHA, particularly the failback process (Reverse Scenario). These potential challenges are subject to environment variables that could affect many implementations of the solution and only really come to light in a failback scenario. I thought it would be good to share this experience with the findings and resolutions so that other engineers can consider this at build time and quickly rectify the issues when a failback is required whether it be test or the real deal.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Environment Overview:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Replication of 25 business critical servers from Head Office to Co-location&lt;/li&gt;
+&lt;li&gt;Connected via 1Gb dark fibre&lt;/li&gt;
+&lt;li&gt;Single backup (UDP/RHA) virtualized host with directly attached storage array (Data Centre / Colo)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;855&quot; data-permalink=&quot;http://techtalkpro.net/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/rha-overview/&quot; data-orig-file=&quot;/assets/media/d044e59b42a7-rha-overview.png&quot; data-orig-size=&quot;906,232&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;RHA &amp;amp;#8211; Overview&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/d044e59b42a7-rha-overview.png&quot; class=&quot;alignnone size-full wp-image-855&quot; src=&quot;https://jongalac.github.io/assets/media/d044e59b42a7-rha-overview.png&quot; alt=&quot;RHA - Overview&quot; width=&quot;906&quot; height=&quot;232&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;I have weekly automated testing in place using RHA &amp;#8216;Assured Recovery&amp;#8217;. This boots the replicated VM&amp;#8217;s to confirm they start without issue, I also configured a private network so that further testing at the application layer could be carried out manually on a regular basis. This process is none disruptive as the production servers remain online and are unaffected. Detailed, inbuilt reporting provides and an insight to the protected servers and confirms that they would, or would not correctly failover over in a production incident. In this case the reports and regular manual testing were solid. Happy days&amp;#8230; It&amp;#8217;s also worth noting we successfully completed some live testing (failover &amp;amp; failback) using non critical VM&amp;#8217;s during the implementation and test phase.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The Problem:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Following a storage failure in head office (Primary Data Centre), I was forced to initiate a failover of the affected VM&amp;#8217;s residing on the failed LUN. This included a few Citrix Xenapp Application servers and Microsoft Exchange. The failover worked as expected, all affected services were online and fully operational within 15 minutes. Well within the 1 hour SLA.&lt;/p&gt;
+&lt;p&gt;Once I confirmed that all of the affected VM&amp;#8217;s were running and stable on Colo infrastructure I got the primary storage issue resolved. This took a day or so but when the LUN was reprovisoned I was ready to failback. This is when some problems started to arise. The smaller VM&amp;#8217;s, that being Xenapp Application servers were in sync using RHA and ready to failback within 4 hours, this was 6 servers with 80GB OS volumes. However, Exchange was taking much longer to sync, it was a bigger VM but something wasn&amp;#8217;t adding up. There was around 500 mailboxes on the server with a total size of around 1TB. Baring in mind that the link back to the production system was 1Gb fibre, I would have expected the resync to complete within around 4 hours. Technically speaking, it&amp;#8217;s possible to push 1TB over a 1Gb link in &lt;del&gt;&lt;/del&gt;124 minutes but I was making allowances for the other RHA and UDP traffic which would be consuming a fair bit.&lt;/p&gt;
+&lt;p&gt;After taking a closer look at the Exchange RHA scenario I noted that it was only getting 3MBps throughput on the resync. This was destined to fail as the recovery process uses a BMR boot image that leverages WinPE. If you are unaware, WinPE has a 72 hour limit before initiating a compulsary reboot. If I let the scenario continue it would take 89 hours to resync meaning it would be unable to complete due to the interruption of the forced WinPE reboot. This posed a problem, even if I manage to resolve the throughput issue for this particular incident, I have other servers in the environment hosting seismic data that are up to 25 TB in size.&lt;/p&gt;
+&lt;p&gt;In the next section I&amp;#8217;ll show how to resolve both issues, those being;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;RHA Resync / throughput issue&lt;/li&gt;
+&lt;li&gt;WinPE 72 hour reboot issue&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Solution&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;RHA Resync / throughput issue&lt;/p&gt;
+&lt;p&gt;After restarting the RHA scenario a handful of times I found the poor throughput persisted, I had a dig through the logs to find some references to the RHA autotune function which detects the quality of the LAN/WAN link based on a PING check / RTT delay. Anything below 50Ms is considered to be on a LAN / high performing network, anything above 50Ms is deemed to be a WAN link. There is also a default TCP SendRecieve Window size of 256K, this is not auto-sized by the application but it can be manually set to improve performance. This is the TCP chunk size of the buffer on the sending side, the data will be buffered until the receiving side returns an acknowledgement.&lt;/p&gt;
+&lt;p&gt;In this case the link was considered poor due to the high latency and poor bandwidth measurements. The link was still being utilised for incremental disk backups and replication traffic. I revisited the logs and confirmed that each of the autotune calculations were initiated at a time where there was a lot going on which was the cause of the skewed estimates.&lt;/p&gt;
+&lt;p&gt;To remedy this I manually set the TCP chunk size to 512k and decreased the TCP streams to 1. This can be done on the following configuration page and configuration file:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Edit Number of streams: &lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1297&quot; data-permalink=&quot;http://techtalkpro.net/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/as2/&quot; data-orig-file=&quot;/assets/media/15434334bc90-as2.png&quot; data-orig-size=&quot;839,658&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;as2&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/15434334bc90-as2.png&quot; class=&quot;alignnone  wp-image-1297&quot; src=&quot;https://jongalac.github.io/assets/media/15434334bc90-as2.png&quot; alt=&quot;as2&quot; width=&quot;628&quot; height=&quot;492&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Edit TCP buffer size: &lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1296&quot; data-permalink=&quot;http://techtalkpro.net/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/as1/&quot; data-orig-file=&quot;/assets/media/3227a3bb6c7c-as1.png&quot; data-orig-size=&quot;635,468&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;as1&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/3227a3bb6c7c-as1.png&quot; class=&quot;alignnone size-full wp-image-1296&quot; src=&quot;https://jongalac.github.io/assets/media/3227a3bb6c7c-as1.png&quot; alt=&quot;as1&quot; width=&quot;635&quot; height=&quot;468&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;WinPE 72 hour reboot issue&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This issue can be resolved by running the Sysinternals command line utility &amp;#8216;PSSuspend.exe&amp;#8217; from inside Windows PE on the VM / Physical machine you are attempting to recover.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOTE:&lt;/strong&gt; I originally created all of my BMR ISO&amp;#8217;s in 64bit, for the following process to work and for &amp;#8216;PSSuspend.exe&amp;#8217; to successfully run you must use a 32bit BMR ISO. If you only have 64 bit you will need to create a 32bit version using the Windows Automated Installation Kit (WAIK).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Here are the steps:&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Pull down a copy of &amp;#8216;PSSuspend.exe&amp;#8217; from Technet (&lt;a href=&quot;https://technet.microsoft.com/en-us/sysinternals/bb897540.aspx&quot; rel=&quot;nofollow&quot;&gt;https://technet.microsoft.com/en-us/sysinternals/bb897540.aspx&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;If you are recovering a physical machine, copy the &amp;#8216;PSSuspend.exe&amp;#8217; image to a USB drive. If you are recovering a VM and your Hypervisor platform/version doesn&amp;#8217;t allow USB passthrough you can try attaching a floppy disk drive and copy the &amp;#8216;PSSuspend.exe&amp;#8217; to there.&lt;/li&gt;
+&lt;li&gt;Start the command line within WinPE by choosing &amp;#8216;Utilities&amp;#8217; then &amp;#8216;Run&amp;#8217;:&lt;/li&gt;
+&lt;li&gt;In the Run dialog box, type CMD and hit Enter or click OK&lt;/li&gt;
+&lt;li&gt;In the Command Line Window navigate to the drive/directory where you have &amp;#8216;PSSuspend.exe&amp;#8217;&lt;/li&gt;
+&lt;li&gt;Run command “pssuspend.exe winlogon.exe”&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This will prevent automatic WinPE reboot and allow recovery of a full-system that exceeds a duration of 72 hours. If you have any issues executing the command with errors relating to image type confirm you have booted the physical or virtual machine using the 32bit BMR ISO.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOTE:&lt;/strong&gt; The BMR window will continue to count down to zero but no reboot will occur.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Summary and Recommendations&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This incident proved to be pretty costly on time and stress levels. Sure, the solution worked and the affected applications (Citrix Xenapp and Exchange) were operational within 15 minutes of a serious failure. However, there was noticeable performance degradation due to the DR infrastructure being inferior to that of the primary (Budget constraints) so it was imperative to get the VM&amp;#8217;s back on to the primary kit asap. Unfortunately this took way to long. If you are running this solution, or planning to, include the following tasks and testing to your plan during build and production with regular testing:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt; Ensure you have 32bit BMR&amp;#8217;s for all products (Arcserve Backup, UDP &amp;amp; RHA)&lt;/li&gt;
+&lt;li&gt;Download and &lt;span style=&quot;text-decoration:underline;&quot;&gt;&lt;strong&gt;test&lt;/strong&gt;&lt;/span&gt; the &amp;#8216;PSsuspend.exe&amp;#8217; utility in your environment for physical and virtual workloads&lt;/li&gt;
+&lt;li&gt;Consider the re-sync time for every protected server both physical and virtual in the poorest possible network conditions with regard to jitter, latency and bandwidth&lt;/li&gt;
+&lt;li&gt;Manually configure the TCP buffer and TCP stream count on your scenarios based on testing from the smallest to largest servers. Do not leave it to &amp;#8216;autotune&amp;#8217;&amp;#8230; she bites&amp;#8230;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+
+
+
+
+
+</channel>
+</rss>

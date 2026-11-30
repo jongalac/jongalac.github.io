@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – SDN</title>
+  <link>https://jongalac.github.io/category/sdn/</link>
+  <atom:link href="https://jongalac.github.io/category/sdn/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>SD-WAN with Citrix Cloudbridge</title>
+    <link>https://jongalac.github.io/2016/02/11/sd-wan-with-citrix-cloudbridge/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=232</guid>
+    <pubDate>Thu, 11 Feb 2016 05:18:35 +0000</pubDate>
+    <description>SDN is a technology that I’m interested in but I’ve yet to get my hands dirty, being a ‘Citrix Guy’, I’ve been looking at their SD-WAN solution using Cloudbridge. I wasn’t fortunate enough to make this years Citrix summit in Las Vegas but I enjoyed this demo of it in action, albeit a ‘wee’ bit cheesy…  check […]</description>
+    
+    <content:encoded>
+&lt;p&gt;SDN is a technology that I&amp;#8217;m interested in but I&amp;#8217;ve yet to get my hands dirty, being a &amp;#8216;Citrix Guy&amp;#8217;, I&amp;#8217;ve been looking at their SD-WAN solution using Cloudbridge. I wasn&amp;#8217;t fortunate enough to make this years Citrix summit in Las Vegas but I enjoyed this demo of it in action, albeit a &amp;#8216;wee&amp;#8217; bit cheesy&amp;#8230;  check it out here:&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;embed-youtube&quot; style=&quot;text-align:center; display: block;&quot;&gt;&lt;iframe loading=&quot;lazy&quot; class=&quot;youtube-player&quot; title=&quot;YouTube video player&quot; width=&quot;640&quot; height=&quot;360&quot; src=&quot;https://www.youtube.com/embed/Ts4b3JJACKI?version=3&amp;#038;rel=1&amp;#038;showsearch=0&amp;#038;showinfo=1&amp;#038;iv_load_policy=1&amp;#038;fs=1&amp;#038;hl=en&amp;#038;autohide=2&amp;#038;wmode=transparent&quot; allowfullscreen=&quot;true&quot; style=&quot;border:0;&quot; sandbox=&quot;allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox&quot;&gt;&lt;/iframe&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+</channel>
+</rss>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Cloud</title>
+  <link>https://jongalac.github.io/category/cloud/</link>
+  <atom:link href="https://jongalac.github.io/category/cloud/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>Intel, Cloud Telemetry and Jevons Paradox</title>
+    <link>https://jongalac.github.io/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=972</guid>
+    <pubDate>Wed, 01 Jun 2016 07:23:12 +0000</pubDate>
+    <description>I recently heard on a tech podcast that Intel were contributing to the open source community via their open telemetry framework called ‘Snap’. Snap is designed to collect, process an publish system data through a single API. Here’s a quick diagram along with the project goals taken form the Github page that will provide you […]</description>
+    
+    <content:encoded>
+&lt;p&gt;I recently heard on a tech podcast that Intel were contributing to the open source community via their open telemetry framework called &amp;#8216;Snap&amp;#8217;. Snap is designed to collect, process an publish system data through a single API.&lt;/p&gt;
+&lt;p&gt;Here&amp;#8217;s a quick diagram along with the project goals taken form the Github page that will provide you with a simple overview:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1054&quot; data-permalink=&quot;http://techtalkpro.net/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/snip20160523_1/&quot; data-orig-file=&quot;/assets/media/1f1d8a4ace21-snip20160523_1.png&quot; data-orig-size=&quot;1374,632&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;Snip20160523_1&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/1f1d8a4ace21-snip20160523_1.png&quot; class=&quot;alignnone size-full wp-image-1054&quot; src=&quot;https://jongalac.github.io/assets/media/1f1d8a4ace21-snip20160523_1.png&quot; alt=&quot;Snip20160523_1&quot; width=&quot;1374&quot; height=&quot;632&quot; /&gt;&lt;strong&gt;Project Goals: &lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Empower systems to expose a consistent set of telemetry data&lt;/li&gt;
+&lt;li&gt;Simplify telemetry ingestion across ubiquitous storage systems&lt;/li&gt;
+&lt;li&gt;Improve the deployment model, packaging and flexibility for collecting telemetry&lt;/li&gt;
+&lt;li&gt;Allow flexible processing of telemetry data on agent (e.g. filtering and decoration)&lt;/li&gt;
+&lt;li&gt;Provide powerful clustered control of telemetry workflows across small or large clusters&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The Intel representative went very deep and wide on how Snap works from both operational and development perspectives. All very exciting, especially when a tech company  like Intel uses it&amp;#8217;s resources to contribute to open source. Naturally, like many others I do get a little suspicious. Why are they doing this? What&amp;#8217;s in it for them? What&amp;#8217;s the hidden agenda?&lt;/p&gt;
+&lt;p&gt;As I was thinking about this, one of the show hosts asked the Intel rep the self confessed cynical question&amp;#8230; he stated that it all sounded very useful and technically interesting but why would Intel spend time on this &amp;#8216;open source&amp;#8217; stuff? What&amp;#8217;s in it for them? Intel responded quite honestly about their motives. They said it wasn&amp;#8217;t &amp;#8216;Rocket Science&amp;#8217;. They want consumers to buy more silicon&amp;#8230; more Intel chips, it&amp;#8217;s no secret. They then went on to talk about &amp;#8216;Jevons Paradox&amp;#8217; which I found very interesting. Intel&amp;#8217;s Snap wasn&amp;#8217;t an expensive project using a lot of their expertise and engineering resources with no return on investment, it was a project that supports a business model.&lt;/p&gt;
+&lt;p&gt;Jevons Paradox, sometimes referred to as &amp;#8216;Jevons Effect&amp;#8217; states that the use of a resource tends to increase rather than diminish the more efficient it becomes. The following diagram clearly shows the concept using the cost of fuel, taken from the Jevons Paradox Wikipedia page:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1116&quot; data-permalink=&quot;http://techtalkpro.net/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/snip20160523_4/&quot; data-orig-file=&quot;/assets/media/66374451e5c2-snip20160523_4.png&quot; data-orig-size=&quot;652,566&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;Snip20160523_4&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/66374451e5c2-snip20160523_4.png&quot; class=&quot;  wp-image-1116 aligncenter&quot; src=&quot;https://jongalac.github.io/assets/media/66374451e5c2-snip20160523_4.png&quot; alt=&quot;Snip20160523_4&quot; width=&quot;352&quot; height=&quot;306&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Using this proven theory, Intel believe that the easier they make the monitoring and the analysis of their chipsets via an open source telemetry framework, the more they will be consumed, meaning customers will buy more Intel chips. The open plugin model means that community and propriety plugins can be loaded into Snap so it can be easily be extended and tailored to meet even the far left field business needs in the analytics space.&lt;/p&gt;
+&lt;p&gt;The team over at Grafana were quite impressed by Snap, so much so that they created Snap datastore. If you are yet to hear of Grafana an what it does, I briefly discuss it in a previous article found &lt;a href=&quot;https://jongalac.github.io/2016/03/30/seven-deadly-tools/&quot;&gt;here&lt;/a&gt;. In short, it&amp;#8217;s an open source dashboard for system monitoring. Having the Snap datastore in Grafana means you can natively create monitoring tasks and metrics without having to jump through a load of hoops.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;CPU monitoring in Grafana using the Snap datastore connector: &lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1166&quot; data-permalink=&quot;http://techtalkpro.net/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/cpu-stack-grafana/&quot; data-orig-file=&quot;/assets/media/657b78095716-cpu-stack-grafana.jpg&quot; data-orig-size=&quot;1261,605&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;cpu-stack-grafana&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/657b78095716-cpu-stack-grafana.jpg&quot; class=&quot;alignnone size-full wp-image-1166&quot; src=&quot;https://jongalac.github.io/assets/media/657b78095716-cpu-stack-grafana.jpg&quot; alt=&quot;cpu-stack-grafana&quot; width=&quot;1261&quot; height=&quot;605&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;For more information on the Intel Snap project visit the Github page here:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/intelsdi-x/snap&quot;&gt;https://github.com/intelsdi-x/snap&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;And, to read more on the Jevons Paradox, checkout the  Wikipedia page here:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Jevons_paradox&quot;&gt;https://en.wikipedia.org/wiki/Jevons_paradox&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Share the chatter! Cheers&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+
+
+
+
+</channel>
+</rss>

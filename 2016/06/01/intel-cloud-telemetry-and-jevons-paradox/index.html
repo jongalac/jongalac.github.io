@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>Intel, Cloud Telemetry and Jevons Paradox – techtalkpro.net</title>
+  <meta name="description" content="I recently heard on a tech podcast that Intel were contributing to the open source community via their open telemetry framework called &#39;Snap&#39;. Snap is designed to collect, process an publish system data through a single API. Here&#39;s a quick diagram along with the project goals taken form the Github page that will provide you…">
+  <link rel="canonical" href="https://jongalac.github.io/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/">
+  <meta property="og:title" content="Intel, Cloud Telemetry and Jevons Paradox">
+  <meta property="og:description" content="I recently heard on a tech podcast that Intel were contributing to the open source community via their open telemetry framework called ‘Snap’. Snap is designed to collect, process an pu…">
+  <meta property="og:url" content="https://jongalac.github.io/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/">
+  
+  <meta property="og:image" content="https://i0.wp.com/techtalkpro.net/wp-content/uploads/2016/05/snip20160523_1.png?fit=1200%2C552&amp;ssl=1">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">01 June 2016</p><h1>Intel, Cloud Telemetry and Jevons Paradox</h1>
+<p class="meta">Cloud · Intel · System Monitoring · Archived article — verify technical guidance against current documentation.</p>
+
+<p>I recently heard on a tech podcast that Intel were contributing to the open source community via their open telemetry framework called &#8216;Snap&#8217;. Snap is designed to collect, process an publish system data through a single API.</p>
+<p>Here&#8217;s a quick diagram along with the project goals taken form the Github page that will provide you with a simple overview:</p>
+<p><img loading="lazy" data-attachment-id="1054" data-permalink="http://techtalkpro.net/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/snip20160523_1/" data-orig-file="/assets/media/1f1d8a4ace21-snip20160523_1.png" data-orig-size="1374,632" data-comments-opened="1" data-image-title="Snip20160523_1" data-image-description="" data-image-caption="" data-large-file="/assets/media/1f1d8a4ace21-snip20160523_1.png" class="alignnone size-full wp-image-1054" src="/assets/media/1f1d8a4ace21-snip20160523_1.png" alt="Snip20160523_1" width="1374" height="632" /><strong>Project Goals: </strong></p>
+<ul>
+<li>Empower systems to expose a consistent set of telemetry data</li>
+<li>Simplify telemetry ingestion across ubiquitous storage systems</li>
+<li>Improve the deployment model, packaging and flexibility for collecting telemetry</li>
+<li>Allow flexible processing of telemetry data on agent (e.g. filtering and decoration)</li>
+<li>Provide powerful clustered control of telemetry workflows across small or large clusters</li>
+</ul>
+<p>The Intel representative went very deep and wide on how Snap works from both operational and development perspectives. All very exciting, especially when a tech company  like Intel uses it&#8217;s resources to contribute to open source. Naturally, like many others I do get a little suspicious. Why are they doing this? What&#8217;s in it for them? What&#8217;s the hidden agenda?</p>
+<p>As I was thinking about this, one of the show hosts asked the Intel rep the self confessed cynical question&#8230; he stated that it all sounded very useful and technically interesting but why would Intel spend time on this &#8216;open source&#8217; stuff? What&#8217;s in it for them? Intel responded quite honestly about their motives. They said it wasn&#8217;t &#8216;Rocket Science&#8217;. They want consumers to buy more silicon&#8230; more Intel chips, it&#8217;s no secret. They then went on to talk about &#8216;Jevons Paradox&#8217; which I found very interesting. Intel&#8217;s Snap wasn&#8217;t an expensive project using a lot of their expertise and engineering resources with no return on investment, it was a project that supports a business model.</p>
+<p>Jevons Paradox, sometimes referred to as &#8216;Jevons Effect&#8217; states that the use of a resource tends to increase rather than diminish the more efficient it becomes. The following diagram clearly shows the concept using the cost of fuel, taken from the Jevons Paradox Wikipedia page:</p>
+<p><img loading="lazy" data-attachment-id="1116" data-permalink="http://techtalkpro.net/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/snip20160523_4/" data-orig-file="/assets/media/66374451e5c2-snip20160523_4.png" data-orig-size="652,566" data-comments-opened="1" data-image-title="Snip20160523_4" data-image-description="" data-image-caption="" data-large-file="/assets/media/66374451e5c2-snip20160523_4.png" class="  wp-image-1116 aligncenter" src="/assets/media/66374451e5c2-snip20160523_4.png" alt="Snip20160523_4" width="352" height="306" /></p>
+<p>Using this proven theory, Intel believe that the easier they make the monitoring and the analysis of their chipsets via an open source telemetry framework, the more they will be consumed, meaning customers will buy more Intel chips. The open plugin model means that community and propriety plugins can be loaded into Snap so it can be easily be extended and tailored to meet even the far left field business needs in the analytics space.</p>
+<p>The team over at Grafana were quite impressed by Snap, so much so that they created Snap datastore. If you are yet to hear of Grafana an what it does, I briefly discuss it in a previous article found <a href="/2016/03/30/seven-deadly-tools/">here</a>. In short, it&#8217;s an open source dashboard for system monitoring. Having the Snap datastore in Grafana means you can natively create monitoring tasks and metrics without having to jump through a load of hoops.</p>
+<p><strong>CPU monitoring in Grafana using the Snap datastore connector: </strong></p>
+<p><img loading="lazy" data-attachment-id="1166" data-permalink="http://techtalkpro.net/2016/06/01/intel-cloud-telemetry-and-jevons-paradox/cpu-stack-grafana/" data-orig-file="/assets/media/657b78095716-cpu-stack-grafana.jpg" data-orig-size="1261,605" data-comments-opened="1" data-image-title="cpu-stack-grafana" data-image-description="" data-image-caption="" data-large-file="/assets/media/657b78095716-cpu-stack-grafana.jpg" class="alignnone size-full wp-image-1166" src="/assets/media/657b78095716-cpu-stack-grafana.jpg" alt="cpu-stack-grafana" width="1261" height="605" /></p>
+<p>For more information on the Intel Snap project visit the Github page here:</p>
+<p><a href="https://github.com/intelsdi-x/snap">https://github.com/intelsdi-x/snap</a></p>
+<p>And, to read more on the Jevons Paradox, checkout the  Wikipedia page here:</p>
+<p><a href="https://en.wikipedia.org/wiki/Jevons_paradox">https://en.wikipedia.org/wiki/Jevons_paradox</a></p>
+<p>Share the chatter! Cheers</p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+
+
+
+
+
+
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>

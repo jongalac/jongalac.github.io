@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>Securing Citrix Netscaler… The basics! – techtalkpro.net</title>
+  <meta name="description" content="While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap. After some digging I normally find it&#39;s…">
+  <link rel="canonical" href="https://jongalac.github.io/2016/02/18/securing-citrix-netscaler-the-basics/">
+  <meta property="og:title" content="Securing Citrix Netscaler… The basics!">
+  <meta property="og:description" content="While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the I…">
+  <meta property="og:url" content="https://jongalac.github.io/2016/02/18/securing-citrix-netscaler-the-basics/">
+  
+  <meta property="og:image" content="https://techtalkpro.net/wp-content/uploads/2016/02/adc.jpg">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">18 February 2016</p><h1>Securing Citrix Netscaler… The basics!</h1>
+<p class="meta">Citrix · Data Networking · Netscaler · Security · Archived article — verify technical guidance against current documentation.</p>
+
+<p>While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap.</p>
+<p>After some digging I normally find it&#8217;s due to lack of understanding in the product, a disjoint in the handover from the integrator (if installed by a 3rd party), or the project budget was running out and corners were cut. Maybe it went in as a POC and somehow slipped into production as it was &#8216;working&#8217;. It&#8217;s particularly prevalent in businesses where there is an absence of a dedicated network / security team and the senior &#8216;all rounder&#8217; techs manage the routing, switching and firewalls but aren&#8217;t too sure of the mystical box called Netscaler that someone installed at some point.</p>
+<p>Regardless of the reasons, it must be a least, somewhat secured!</p>
+<p>Netscaler is an awesome but complex product, unlike it&#8217;s main competitor, the F5 which is modular, the Netscaler is an all in one, unified system, you just need to license the appliance for the features you need. That also explains why the answers vary when you ask, &#8220;What is a Netscaler?&#8221;</p>
+<p>&#8220;It&#8217;s a secure access gateway&#8221;, &#8220;it&#8217;s a load balancer&#8221;, &#8220;it&#8217;s an application accelerator&#8221;, &#8220;it&#8217;s an SSL offloader&#8221;&#8230; Well, it&#8217;s all of those things and a whole lot more&#8230;</p>
+<p>Here are 10 tips I&#8217;ve thrown together that will minimize the attack surface and provide some security for your Netscaler implementation. I recommended further securing the Netscaler as per Citrix best practice but these steps will at least get it somewhat secured in around an hour.</p>
+<p style="padding-left:30px;">1.Change the default login! Yes, user: nsroot password: nsroot is left in place way too often.</p>
+<p style="padding-left:30px;">2. If running a physical appliance (MPX), ensure it&#8217;s physically secured in a comms room with limited access to the front panel &amp; console port.</p>
+<p style="padding-left:30px;">3. Configure role-based access security control (RBAC) for the admins and engineers that require access to the device with named accounts for each.</p>
+<p style="padding-left:30px;">4. Configure a low system session timeout for the GUI and CLI. This can be done at user / group level but before going that granular, it can be set globally:</p>
+<ul>
+<li>GUI: Navigate to System &gt; Settings, click Set global system parameters, and set the ANY Client Idle Time-out (secs) parameter.</li>
+<li>CLI: At the command prompt, enter the following command:<br />
+set system parameter -timeout </li>
+</ul>
+<p style="padding-left:30px;">5. Use HTTPS for GUI management access, disable the HTTP access to the GUI management interface. To do so, run the following command:</p>
+<ul>
+<li>&gt; set ns ip  -gui SECUREONLY</li>
+</ul>
+<p style="padding-left:30px;">6. Create a 2048-bit RSA private and public key pair and use the keys for HTTPS and SSH to access NetScaler IP address, instead of using the factory provisioned 512-bit RSA private and public key pair.</p>
+<p style="padding-left:30px;">7. Patch it! Ensure the latest security patches and known stable firmware are applied.</p>
+<p style="padding-left:30px;">8. Ensure it&#8217;s secured by a firewall and that it&#8217;s management IP is not accessible from the internet.</p>
+<p style="padding-left:30px;">9. Configure logging to an external host, there&#8217;s a nice walk through here:</p>
+<ul>
+<li><a href="http://support.citrix.com/article/CTX121728" rel="nofollow">http://support.citrix.com/article/CTX121728</a></li>
+</ul>
+<p style="padding-left:30px;">10. Use Access Control Lists (ACLs) so that the Netscaler CLI and GUI is only accessible from controlled management VLANs / network segments.</p>
+<p>I must stress, you can go much further in securing the Netscaler but the above points are fairly easy to implement and will provide a nice baseline. It should bring some value to those sitting with a wide open, unsecure appliance, and believe me, there&#8217;s plenty of them!</p>
+<p>Feedback and ideas are welcomed, as always! thanks</p>
+<p> </p>
+
+
+
+
+
+<p class="meta">5 historical WordPress likes</p>
+
+
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>

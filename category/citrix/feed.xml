@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Citrix</title>
+  <link>https://jongalac.github.io/category/citrix/</link>
+  <atom:link href="https://jongalac.github.io/category/citrix/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>Citrix Cloud – Configuring published applications with custom icons</title>
+    <link>https://jongalac.github.io/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=1732</guid>
+    <pubDate>Sat, 16 May 2020 16:51:20 +0000</pubDate>
+    <description>I recently helped a customer get going with Citrix Cloud (Virtual Apps and Desktops sevice) and whilst in the process of configuring their published apps they asked for a handful of custom icons. A number of their webapps run using Chrome but they wanted to have a custom icon for the application that was more […]</description>
+    
+    <content:encoded>
+&lt;p&gt;I recently helped a customer get going with Citrix Cloud (Virtual Apps and Desktops sevice) and whilst in the process of configuring their published apps they asked for a handful of custom icons. A number of their webapps run using Chrome but they wanted to have a custom icon for the application that was more relevant, opposed to the standard Chrome icon, this makes for a better look and feel and improved user experience. With Citix Cloud, you only get to choose from the Citrix default icons with no option to upload your own:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://jongalac.github.io/assets/media/7adb347e7715-default-icons.png&quot;&gt;&lt;img data-attachment-id=&quot;1831&quot; data-permalink=&quot;http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/default-icons/&quot; data-orig-file=&quot;/assets/media/7adb347e7715-default-icons.png&quot; data-orig-size=&quot;506,282&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;default-icons&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/7adb347e7715-default-icons.png&quot; loading=&quot;lazy&quot; class=&quot;alignnone wp-image-1831&quot; src=&quot;https://jongalac.github.io/assets/media/7adb347e7715-default-icons.png&quot; alt=&quot;&quot; width=&quot;422&quot; height=&quot;235&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Thankfully, with a little help from Powershell, it&amp;#8217;s easily achieved. In this example, we will use &lt;a href=&quot;https://grafana.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Grafana &lt;/a&gt;which leverages the browser to access configured dashboards.&lt;/p&gt;
+&lt;p&gt;It&amp;#8217;s a pretty straight forward setup &amp;#8211; publish Chrome as you normally would with the addition of the command line argument targeting the URL of the application:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://jongalac.github.io/assets/media/827afdb46ab1-grafanalocation-1.png&quot;&gt;&lt;img data-attachment-id=&quot;1839&quot; data-permalink=&quot;http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/grafanalocation-2/&quot; data-orig-file=&quot;/assets/media/827afdb46ab1-grafanalocation-1.png&quot; data-orig-size=&quot;755,373&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;grafanalocation&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/827afdb46ab1-grafanalocation-1.png&quot; loading=&quot;lazy&quot; class=&quot;alignnone wp-image-1839&quot; src=&quot;https://jongalac.github.io/assets/media/827afdb46ab1-grafanalocation-1.png&quot; alt=&quot;&quot; width=&quot;488&quot; height=&quot;241&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tip &lt;/strong&gt;&amp;#8211; Typically, published browsers are setup before anything that&amp;#8217;s custom so you can choose to duplicate the application in Studio &amp;gt; Applications to save a little time on the setup, just be sure to rename, group and deliver as required:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://jongalac.github.io/assets/media/ae71e73cb4de-dupapp.jpg&quot;&gt;&lt;img data-attachment-id=&quot;1842&quot; data-permalink=&quot;http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/dupapp/&quot; data-orig-file=&quot;/assets/media/ae71e73cb4de-dupapp.jpg&quot; data-orig-size=&quot;884,393&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;dupapp&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/ae71e73cb4de-dupapp.jpg&quot; loading=&quot;lazy&quot; class=&quot;alignnone wp-image-1842&quot; src=&quot;https://jongalac.github.io/assets/media/ae71e73cb4de-dupapp.jpg&quot; alt=&quot;&quot; width=&quot;496&quot; height=&quot;220&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Your target icon must be saved in the correct .ico format, this is not a case of saving the image file as a .ico, use one of the many online converters. I recommend &lt;a href=&quot;https://www.icoconverter.com/&quot;&gt;icoconverter&lt;/a&gt;&amp;#8230;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://jongalac.github.io/assets/media/521c02a31836-ico-file.png&quot;&gt;&lt;img data-attachment-id=&quot;1847&quot; data-permalink=&quot;http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/ico-file/&quot; data-orig-file=&quot;/assets/media/521c02a31836-ico-file.png&quot; data-orig-size=&quot;1152,672&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;ico-file&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/521c02a31836-ico-file.png&quot; loading=&quot;lazy&quot; class=&quot;alignnone wp-image-1847&quot; src=&quot;https://jongalac.github.io/assets/media/521c02a31836-ico-file.png&quot; alt=&quot;&quot; width=&quot;769&quot; height=&quot;448&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Choose your custom image, select all sizes (256 pixels is key), select 32 bits for bit depth and convert.&lt;/p&gt;
+&lt;p&gt;Place the downloaded image (it should have exported with the .ico extension) in the root the C drive on your domain-joined management box (or wherever you intend on connecting to Citrix Cloud from)&lt;/p&gt;
+&lt;p&gt;Now we connect to the Citrix Cloud tenant using the Powershell SDK, if you are not familiar with this process, here are the steps (taken from &lt;a href=&quot;https://docs.citrix.com/en-us/citrix-virtual-apps-desktops-service/sdk-api.html&quot;&gt;https://docs.citrix.com/en-us/citrix-virtual-apps-desktops-service/sdk-api.html&lt;/a&gt;)&lt;/p&gt;
+&lt;h3 id=&quot;install-and-use-the-remote-powershell-sdk&quot;&gt;Install and use the Remote PowerShell SDK&lt;/h3&gt;
+&lt;p&gt;Requirements:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Ensure that PowerShell 3.0 or later is available on the machine.&lt;/li&gt;
+&lt;li&gt;If the machine has the Citrix Virtual Apps and Desktops Delivery Controller SDK installed, remove that SDK (from Windows Programs and Features) before installing the Remote PowerShell SDK.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To install the Remote PowerShell SDK:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the installer: &lt;a href=&quot;https://download.apps.cloud.com/CitrixPoshSdk.exe&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;https://download.apps.cloud.com/CitrixPoshSdk.exe&lt;/a&gt;. The package contains both x86 and x64 implementations.&lt;/li&gt;
+&lt;li&gt;In the downloaded folder, locate and run the installer.&lt;/li&gt;
+&lt;li&gt;Follow the dialogs to complete the installation.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Installation logs are created in %TEMP%\CitrixLogs\CitrixPoshSdk. Logs can help resolve installation issues.&lt;/p&gt;
+&lt;p&gt;Run the Citrix Virtual Apps and Desktops Remote PS SDK on a domain-joined computer within that resource location:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Open a PowerShell command prompt. You do not need to run as an administrator.&lt;/li&gt;
+&lt;li&gt;Add the Citrix snapins: &lt;code class=&quot;highlighter-rouge&quot;&gt;asnp citrix.*&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;You can explicitly authenticate by using the &lt;code class=&quot;highlighter-rouge&quot;&gt;Get-XdAuthentication&lt;/code&gt; cmdlet. Or, execute your first Citrix Virtual Apps and Desktops PS SDK command, which will prompt you for the same authentication as Get-XdAuthentication.&lt;/li&gt;
+&lt;li&gt;To bypass the authentication prompt, you can use the Set-XdCredentials cmdlet to create a default authentication profile, using a Secure Client created in the Citrix Cloud console.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Once authenticated, run the following Powershell command:&lt;/p&gt;
+&lt;pre&gt;$icon=Get-BrokerIcon -FileName &quot;&amp;lt;Location of the .ico file&amp;gt;&quot; |New-BrokerIcon | Select-Object Uid
+Get-BrokerApplication -name &quot;&amp;lt;Name of the published application&amp;gt;&quot; | Set-BrokerApplication -IconUid $icon.Uid&lt;/pre&gt;
+&lt;p&gt;Using my Grafana example, it looks like this:&lt;/p&gt;
+&lt;pre&gt;$icon=Get-BrokerIcon -FileName &quot;grafana.ico&quot; |New-BrokerIcon | Select-Object Uid
+Get-BrokerApplication -name &quot;IMC Grafana Dashboards&quot; | Set-BrokerApplication -IconUid $icon.Uid&lt;/pre&gt;
+&lt;p&gt;Once the command has run, no news is good news&amp;#8230; refresh Studio, Storefront/Workspace and you should be good&amp;#8230;&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;Studio &amp;gt; Applications: &lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;&lt;a href=&quot;https://jongalac.github.io/assets/media/db6cdda0a48d-apps-ctx.png&quot;&gt;&lt;img data-attachment-id=&quot;1825&quot; data-permalink=&quot;http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/apps-ctx/&quot; data-orig-file=&quot;/assets/media/db6cdda0a48d-apps-ctx.png&quot; data-orig-size=&quot;720,252&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;apps-ctx&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/db6cdda0a48d-apps-ctx.png&quot; loading=&quot;lazy&quot; class=&quot;alignnone  wp-image-1825&quot; src=&quot;https://jongalac.github.io/assets/media/db6cdda0a48d-apps-ctx.png&quot; alt=&quot;&quot; width=&quot;503&quot; height=&quot;176&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;Workspace: &lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;&lt;a href=&quot;https://jongalac.github.io/assets/media/cb6258e92436-workspace-grafana.png&quot;&gt;&lt;img data-attachment-id=&quot;1827&quot; data-permalink=&quot;http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/workspace-grafana/&quot; data-orig-file=&quot;/assets/media/cb6258e92436-workspace-grafana.png&quot; data-orig-size=&quot;435,318&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;workspace-grafana&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/cb6258e92436-workspace-grafana.png&quot; loading=&quot;lazy&quot; class=&quot;alignnone  wp-image-1827&quot; src=&quot;https://jongalac.github.io/assets/media/cb6258e92436-workspace-grafana.png&quot; alt=&quot;&quot; width=&quot;498&quot; height=&quot;363&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOTE&lt;/strong&gt; &amp;#8211; The application icon should appear in Studio after a refresh but I&amp;#8217;ve experienced some delays of it showing up in Citrix Workspace, give it 30 mins or so before you go digging.&lt;/p&gt;
+&lt;p&gt;If you happen to get a &amp;#8216;CannotReadLocation&amp;#8217; error when running the Powershell command it&amp;#8217;s likely a problem with the file format&amp;#8230; try rerunning the .ico conversion process with a fresh image:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://jongalac.github.io/assets/media/a377e84f7ae6-graferror.png&quot;&gt;&lt;img data-attachment-id=&quot;1861&quot; data-permalink=&quot;http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/graferror/&quot; data-orig-file=&quot;/assets/media/a377e84f7ae6-graferror.png&quot; data-orig-size=&quot;1082,178&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;graferror&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/a377e84f7ae6-graferror.png&quot; loading=&quot;lazy&quot; class=&quot;alignnone  wp-image-1861&quot; src=&quot;https://jongalac.github.io/assets/media/a377e84f7ae6-graferror.png&quot; alt=&quot;&quot; width=&quot;897&quot; height=&quot;146&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;I hope this has been of use, cheers!&lt;/p&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+  
+  
+  <item>
+    <title>How to install the Kaseya VSA Agent on a non-persistent machine</title>
+    <link>https://jongalac.github.io/2017/06/02/how-to-install-the-kaseya-vsa-agent-on-a-non-persistent-machine/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=1454</guid>
+    <pubDate>Fri, 02 Jun 2017 11:26:45 +0000</pubDate>
+    <description>Deploying Kaseya VSA agents to provisioned workstations and servers from a standard image can be a challenge. Using the typical methods result in duplicate GUID’s due to the nature of the technology making it impossible to accurately monitor and report on these types of machines. The following procedure has been tried a tested (successfully) numerous times on Citrix […]</description>
+    
+    <content:encoded>
+&lt;p&gt;Deploying Kaseya VSA agents to provisioned workstations and servers from a standard image can be a challenge. Using the typical methods result in duplicate GUID&amp;#8217;s due to the nature of the technology making it impossible to accurately monitor and report on these types of machines.&lt;/p&gt;
+&lt;p&gt;The following procedure has been tried a tested (successfully) numerous times on Citrix VDI/SBC environments leveraging Provisioning Server and Machine Creation Services. That being said, the process should work on other systems that are non-persistent providing they have a persistent volume where the application files can be placed.&lt;/p&gt;
+&lt;p&gt;The term &amp;#8216;Target Devices&amp;#8217; used throughout this process is what provisioned desktops and servers are called in Citrix Provisioning server. If you are not familiar with Citrix Provisioning server, think of these as being your non-persistent machines that the image is being delivered to.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The first thing we want to do is create an Organisational Unit (OU) where your update / maintenance target device(s) will live.&lt;/li&gt;
+&lt;li&gt;Apply a GPO to the maintenance Organisational Unit (OU) which will stop Kaseya communicating with the master server.&lt;/li&gt;
+&lt;li&gt;Create a new agent package configured to install the agent on the persistent drive, typically, the &amp;#8216;writecache&amp;#8217;.&lt;/li&gt;
+&lt;li&gt;Create a new version and open the master image / vDisk in maintenance mode (read/write)&lt;/li&gt;
+&lt;li&gt;Manually install the package onto the new version making sure the GPO is working which prevents communication with Kaseya (Stopping the agent from connecting to the Kaseya master server which in turn updates the KaseyaD.ini file)&lt;/li&gt;
+&lt;li&gt;Once installed, go into the install location on the persistent drive and scoop out a copy of the folder labelled with the agent ID, this is typically found inside &amp;#8216;Program Files (x86)\Kaseya&amp;#8217; (You will need this for later)&lt;/li&gt;
+&lt;li&gt;Stop the Kaseya services.&lt;/li&gt;
+&lt;li&gt;Delete the following 3 registry keys:&lt;br /&gt;
+&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1481&quot; data-permalink=&quot;http://techtalkpro.net/kaseya-agent-pvs/&quot; data-orig-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; data-orig-size=&quot;1066,683&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;Kaseya-Agent-PVS&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; class=&quot;alignnone size-full wp-image-1481&quot; src=&quot;https://jongalac.github.io/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; alt=&quot;Kaseya-Agent-PVS&quot; width=&quot;1066&quot; height=&quot;683&quot; /&gt;&lt;/li&gt;
+&lt;li&gt;Perform typical cleanup tasks and shutdown the machine.&lt;/li&gt;
+&lt;li&gt;Promote new version to Test/Production.&lt;/li&gt;
+&lt;li&gt;Place the folder that was copied in step 3 into the persistent drive on all target devices that are provisioned from the master image / vDisk (This should be placed in the directory Kaseya expects to find it as configured in step 1 (Regedit can be used to confirm this)&lt;/li&gt;
+&lt;li&gt;Reboot your target devices.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;That&amp;#8217;s it&amp;#8230; you&amp;#8217;re done. Provisioned / non-persistent machines should now report into the Kaseya master server with a unique GUID as do standard machines.&lt;/p&gt;
+&lt;p&gt;If Kaseya services fail to start on target devices it&amp;#8217;s likely due to the application files being in the wrong path on the persistent drive. Confirm the application files are where the should be according to the registry.&lt;/p&gt;
+&lt;p&gt;Very keen to hear how you go. Feedback welcome, thanks&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+
+  
+  
+  <item>
+    <title>Citrix PVS Image Process – Best Practices</title>
+    <link>https://jongalac.github.io/2016/05/28/citrix-pvs-image-process-best-practices/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=885</guid>
+    <pubDate>Sat, 28 May 2016 09:05:57 +0000</pubDate>
+    <description>On completion of the implementation and handover of any technology to an IT department / client, high quality build and configuration documentation is a must. This may seem obvious but I’ve been in many situations where project time gets squeezed due to budget or to get a deal over the line and a ‘day or […]</description>
+    
+    <content:encoded>
+&lt;p&gt;On completion of the implementation and handover of any technology to an IT department / client, high quality build and configuration documentation is a must. This may seem obvious but I&amp;#8217;ve been in many situations where project time gets squeezed due to budget or to get a deal over the line and a &amp;#8216;day or two&amp;#8217; gets lobbed off the documentation phase. This leads to inadequate and poor quality documentation which may not be an issue at first, but down the line when someone else has to take over the environment or troubleshoot it can be nothing short of a nightmare.&lt;/p&gt;
+&lt;p&gt;If documentation is up to scratch and training workshops are provided, it will empower the client to take over and confidently manage the environment, and in some cases, carry out future upgrades. Some integrators may see this as bad business from a revenue perspective, but I believe customers are likely to consume more services in the future when they are confident you are providing them with the correct traning and tools. And, realistically, internal IT departments are typically way too busy to take on more than what they already have on their plates, but it&amp;#8217;s good practice to give them the option.&lt;/p&gt;
+&lt;p&gt;Now back to point of this blog post; one of our clients had the time and resource to invest in the internal IT team following the positive start in documentation and training provided by us. They asked us to provide some best practice tips around the PVS imaging process in preparation for a PVS upgrade they were taking on internally. We, the Citrix Engineering and Consulting team, came up with the following, it was written over a year ago and has had the input and review of around 6 senior Citrix engineers and consultants. I still refer to it and find it relevant so here it is:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Provisioning Services: Image Creation&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Assumes that the image is working with an attached local drive. The attached local drive is typically created/placed on high speed or near high speed storage according to environment needs or constrains.&lt;/p&gt;
+&lt;div style=&quot;direction:ltr;&quot;&gt;The following items are configured within the image and surrounding infrastructure to optimise performance, utilisation, compatibility and management;&lt;/div&gt;
+&lt;p&gt;1. Redirect PageFile from %SystemDrive% to a local drive.&lt;/p&gt;
+&lt;p&gt;2. Crash dumps;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Totally disable crash dump processing,&lt;/li&gt;
+&lt;li&gt;Or, configure as mini dump only and redirect to the local drive.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;3. Disable or minimise as much write operations to the “%SystemDrive%” as possible. Ideally, write operations should be restricted to the ““%SystemDrive%\Users” path only.&lt;br /&gt;
+As a simple example, exclude *ALL* optimisation and scanning tools such as;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Disable scheduled defragmentation tasks of the “%SystemDrive%”.&lt;/li&gt;
+&lt;li&gt;DDL optimisations, including Citrix DDL optimisation.&lt;/li&gt;
+&lt;li&gt;Deploy Antivirus exclusions for key operating components and files (refer to current Citrix and vendor recommendations).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;4. Windows Event logs redirected from “%SystemRoot%\System32\winevt\Logs” to the local drive. This may be done as either;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Policy based redirection on a per log basis,&lt;/li&gt;
+&lt;li&gt;Or (recommended), using junction point redirection on the “Logs” folder to capture all logs.5. Application log redirection – if required. This may be done via vendor recommended configuration or junction point redirection.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;6. Keep the design simple. Complex designs introduce complex problems that are often extremely difficult to diagnose or isolate. In general, always try and use vendor default paths, settings and configuration. Only deviate from this where a vendor has a clearly defined best practice procedure to allow this.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It is an unfortunate fact of life that programmers often accidentally hard code configuration options into applications and the operating system. Tricky or complex deviations from vendor recommendations often lead to obscure, intermittent or strange behaviours that can be extremely difficult to diagnose.&lt;br /&gt;
+If you use only vendor recommended configuration changes, then you have a much higher assurance that the vendor will include full testing in their hotfixes and patching procedures.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;7. All applications should be validated to confirm that they do not place ephemeral (temp, batch or data), or user specific files in in any of the following paths; %SystemDrive%, %SystemDrive%\TEMP, %SystemRoot%, %ProgramFiles%, %ProgramFiles(x86)%, %CommonProgramFiles%, %CommonProgramFiles(x86)%, or any other similar path. Note; application global configuration files used by all users are exempt from this rule.&lt;/p&gt;
+&lt;p&gt;8. All applications should be validated to confirm that they do not create server specific configuration settings. This includes both registry and file based configuration – including INI, XML, CFG, DAT, etc, files.&lt;br /&gt;
+Note: Special attention should be made to look for server unique settings such as GUID strings like “{BB2E617C-0920-11d1-9A0B-00C04FC2D6C1}”, that may uniquely identify a server for AntiVirus, Firewall, licencing’s, etc, configuration.&lt;br /&gt;
+If application unique settings are encountered, these unique server settings should be set via the Provisioning Services device TARGET personality strings. Thus, can be configured within the Image during each server’s boot sequence.&lt;/p&gt;
+&lt;p&gt;9. Do NOT redirect application installation paths. This may include changing %ProgramFiles%, %ProgramFiles(x86)% locations or the installation path of applications.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It is an unfortunate fact of life that programmers can accidentally hard code program paths into application operate. This may lead to obscure, intermittent or strange application behaviours if an application is not installed in its default path.&lt;br /&gt;
+In addition, be extremely careful with changing application configuration settings outside of those provided in the application’s own configuration files or registry settings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;10. Good practice application tips also include;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Try and minimise any situation where application executables are run from network shares. In addition, this also includes opening database files from network shares.&lt;br /&gt;
+▫ It is understood that occasionally the only option is to place some applications on network shares due to limitations on their design or age.&lt;/li&gt;
+&lt;li&gt;Removal of any unnecessary application based Taskbar items or background services.&lt;/li&gt;
+&lt;li&gt;Removal of any unnecessary Start Menu or Desktop icons. This includes shell based namespace items held in the registry.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;11. Utilise user “home folder” shares to store application per user settings.&lt;/p&gt;
+&lt;p&gt;12. User based Folder Redirection policy applied via GPO.&lt;/p&gt;
+&lt;p&gt;13. Deploy Citrix Profile Manager based profile management. This will ensure that multi-session &amp;amp;/or disconnected sessions do not encounter the synchronisation issues.&lt;/p&gt;
+&lt;p&gt;14. Consider segmenting PVS streaming traffic to a dedicated VLAN if the network has a highly utilized or potentially saturated. This can also be implemented for security purposes if the business require it. Note, segmenting PVS traffic used to be a Citrix best practice but is no longer the case for the vast majority of deployments.&lt;/p&gt;
+&lt;p&gt;15. TCP Large Send Offload option allows the AIX TCP layer to build a TCP message up to 64 KB long and send it in one call down the stack through IP and the Ethernet device driver. The adapter then re-segments the message into multiple TCP frames to transmit on the wire. The TCP packets sent on the wire are either 1500-byte frames for a Maximum Transmission Unit (MTU) of 1500 or up to 9000-byte frames for a MTU of 9000 (jumbo frames).&lt;/p&gt;
+&lt;p&gt;16. Re-segmenting and storing packets to send in large frames causes latency and timeouts to the Provisioning Server. This should be disabled on all Provisioning Servers and clients.&lt;/p&gt;
+&lt;p&gt;17. Disable Large Send Offload, open the Network Interface Card (NIC) properties and select the Advanced tab.&lt;br /&gt;
+Some NICs do not offer this setting in the properties page. In this case, you must change a registry key change to disable Large Send Offload. To disable, add the following entry to the registry:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Target Device&lt;br /&gt;
+Note: For Provisioning Server 6.0 and beyond, BNNS driver is no longer used for Windows 7 and 2008, so this registry key is not applicable. However, BNNS is still used for windows XP and 2003.HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\BNNS\Parameters\&lt;br /&gt;
+DWORD = EnableOffload&lt;br /&gt;
+Value: &amp;#8220;0&amp;#8221;&lt;/li&gt;
+&lt;li&gt;Provisioning Server and Target Device&lt;br /&gt;
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\TCPIP\Parameters\&lt;br /&gt;
+Key: &amp;#8220;DisableTaskOffload&amp;#8221; (dword)&lt;br /&gt;
+Value: &amp;#8220;1&amp;#8221;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;18. Hard code all PVS ports on the servers &amp;amp; clients to avoid auto negotiation network speed, this can cause slow start up times and PXE timeouts for target devices.&lt;/p&gt;
+&lt;p&gt;19. Firewall and server to server communication ports.&lt;/p&gt;
+&lt;p&gt;Open the following ports in both directions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;UDP 6892 and 6904 (For Soap to Soap communication &amp;#8211; MAPI and IPC)&lt;/li&gt;
+&lt;li&gt;UDP 6905 (For Soap to Stream Process Manager communication)&lt;/li&gt;
+&lt;li&gt;UDP 6894 (For Soap to Stream Service communication)&lt;/li&gt;
+&lt;li&gt;UDP 6898 (For Soap to Mgmt Daemon communication)&lt;/li&gt;
+&lt;li&gt;UDP 6895 (For Inventory to Inventory communication)&lt;/li&gt;
+&lt;li&gt;UDP 6903 (For Notifier to Notifier Communication)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Provisioning Services: Image Closure&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The provisioned image should typically assume a local drive is attached for the storage of; WriteCache, PageFile redirection, Windows Mini dumps (only if absolutely required), Windows Event Logs, and Application specific logs.&lt;/p&gt;
+&lt;p&gt;Any other server specific personality settings should be set via the Provisioning Services device TARGET personality strings.&lt;br /&gt;
+Confirm the following:&lt;/p&gt;
+&lt;p&gt;1. Refer to the “Image Creation” sequence and validate all items. Specific focus should be on any additional applications that have been added or modified in the environment. Then focus on the best practice steps associated with applications. E.g.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Personality strings set, as required, for applications that require personality traits.&lt;/li&gt;
+&lt;li&gt;Confirmation of shared folder usage. Specifically; applications should not place ephemeral (temp, batch or data), or user specific files in %ProgramFiles%, %ProgramFiles(x86)%, %CommonProgramFiles%, %CommonProgramFiles(x86)%, %SystemDrive%, or %WinDir% paths.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;2. Using a Domain account with local Admin rights, login and reboot the server. If you wish, you may also perform a final “GPUPDATE /FORCE”.&lt;/p&gt;
+&lt;p&gt;3. Login as the local machine Administrator account and remove:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Any roaming or local user profiles on the server image created or left from the creation or update of the server image. This must be validated in three (3) locations;&lt;br /&gt;
+▫ Remove the extraneous profiles using the Windows Profiles dialog under the “Advance System Settings”.&lt;br /&gt;
+▫ Verify there are no extraneous profile folders in “%SystemDrive%\Users”.&lt;br /&gt;
+▫ Using regedit, verify there are no extraneous profiles in “HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList”. Specific attention should be focused on any “.bak” files.&lt;/li&gt;
+&lt;li&gt;Any / all temp files created on the %SystemDrive% &amp;amp;/or sub folders.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;4. Using the Citrix Role Manager, perform a XenApp prep for image closure. Do not remove the server from the Farm. Then shutdown gracefully in preparation for image closure in PVS.&lt;/p&gt;
+&lt;p&gt;5. When using Citrix UPM 4.x in the image, remove the UPM cache file (not applicable to UPM 5.x)&lt;/p&gt;
+&lt;p&gt;6. Run ‘ngen /ExecuteQueuedItems’ for all CLRs (2.0 x86, 2.0 x64, 4.0 x86, 4.0 x64) in order to precompile assemblies, if this step is not performed, ngen will run the pre-compilation at random times after every reboot in PVS standard mode and therefore cause significant IO load.&lt;/p&gt;
+&lt;p&gt;Thanks for reading, share if you found this useful.&lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+  
+  
+  <item>
+    <title>Securing Citrix Netscaler… The basics!</title>
+    <link>https://jongalac.github.io/2016/02/18/securing-citrix-netscaler-the-basics/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=260</guid>
+    <pubDate>Thu, 18 Feb 2016 05:22:30 +0000</pubDate>
+    <description>While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap. After some digging I normally find it’s […]</description>
+    
+    <content:encoded>
+&lt;p&gt;While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap.&lt;/p&gt;
+&lt;p&gt;After some digging I normally find it&amp;#8217;s due to lack of understanding in the product, a disjoint in the handover from the integrator (if installed by a 3rd party), or the project budget was running out and corners were cut. Maybe it went in as a POC and somehow slipped into production as it was &amp;#8216;working&amp;#8217;. It&amp;#8217;s particularly prevalent in businesses where there is an absence of a dedicated network / security team and the senior &amp;#8216;all rounder&amp;#8217; techs manage the routing, switching and firewalls but aren&amp;#8217;t too sure of the mystical box called Netscaler that someone installed at some point.&lt;/p&gt;
+&lt;p&gt;Regardless of the reasons, it must be a least, somewhat secured!&lt;/p&gt;
+&lt;p&gt;Netscaler is an awesome but complex product, unlike it&amp;#8217;s main competitor, the F5 which is modular, the Netscaler is an all in one, unified system, you just need to license the appliance for the features you need. That also explains why the answers vary when you ask, &amp;#8220;What is a Netscaler?&amp;#8221;&lt;/p&gt;
+&lt;p&gt;&amp;#8220;It&amp;#8217;s a secure access gateway&amp;#8221;, &amp;#8220;it&amp;#8217;s a load balancer&amp;#8221;, &amp;#8220;it&amp;#8217;s an application accelerator&amp;#8221;, &amp;#8220;it&amp;#8217;s an SSL offloader&amp;#8221;&amp;#8230; Well, it&amp;#8217;s all of those things and a whole lot more&amp;#8230;&lt;/p&gt;
+&lt;p&gt;Here are 10 tips I&amp;#8217;ve thrown together that will minimize the attack surface and provide some security for your Netscaler implementation. I recommended further securing the Netscaler as per Citrix best practice but these steps will at least get it somewhat secured in around an hour.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;1.Change the default login! Yes, user: nsroot password: nsroot is left in place way too often.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;2. If running a physical appliance (MPX), ensure it&amp;#8217;s physically secured in a comms room with limited access to the front panel &amp;amp; console port.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;3. Configure role-based access security control (RBAC) for the admins and engineers that require access to the device with named accounts for each.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;4. Configure a low system session timeout for the GUI and CLI. This can be done at user / group level but before going that granular, it can be set globally:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GUI: Navigate to System &amp;gt; Settings, click Set global system parameters, and set the ANY Client Idle Time-out (secs) parameter.&lt;/li&gt;
+&lt;li&gt;CLI: At the command prompt, enter the following command:&lt;br /&gt;
+set system parameter -timeout &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;5. Use HTTPS for GUI management access, disable the HTTP access to the GUI management interface. To do so, run the following command:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;gt; set ns ip  -gui SECUREONLY&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;6. Create a 2048-bit RSA private and public key pair and use the keys for HTTPS and SSH to access NetScaler IP address, instead of using the factory provisioned 512-bit RSA private and public key pair.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;7. Patch it! Ensure the latest security patches and known stable firmware are applied.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;8. Ensure it&amp;#8217;s secured by a firewall and that it&amp;#8217;s management IP is not accessible from the internet.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;9. Configure logging to an external host, there&amp;#8217;s a nice walk through here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;http://support.citrix.com/article/CTX121728&quot; rel=&quot;nofollow&quot;&gt;http://support.citrix.com/article/CTX121728&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;10. Use Access Control Lists (ACLs) so that the Netscaler CLI and GUI is only accessible from controlled management VLANs / network segments.&lt;/p&gt;
+&lt;p&gt;I must stress, you can go much further in securing the Netscaler but the above points are fairly easy to implement and will provide a nice baseline. It should bring some value to those sitting with a wide open, unsecure appliance, and believe me, there&amp;#8217;s plenty of them!&lt;/p&gt;
+&lt;p&gt;Feedback and ideas are welcomed, as always! thanks&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+  
+  
+  <item>
+    <title>SD-WAN with Citrix Cloudbridge</title>
+    <link>https://jongalac.github.io/2016/02/11/sd-wan-with-citrix-cloudbridge/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=232</guid>
+    <pubDate>Thu, 11 Feb 2016 05:18:35 +0000</pubDate>
+    <description>SDN is a technology that I’m interested in but I’ve yet to get my hands dirty, being a ‘Citrix Guy’, I’ve been looking at their SD-WAN solution using Cloudbridge. I wasn’t fortunate enough to make this years Citrix summit in Las Vegas but I enjoyed this demo of it in action, albeit a ‘wee’ bit cheesy…  check […]</description>
+    
+    <content:encoded>
+&lt;p&gt;SDN is a technology that I&amp;#8217;m interested in but I&amp;#8217;ve yet to get my hands dirty, being a &amp;#8216;Citrix Guy&amp;#8217;, I&amp;#8217;ve been looking at their SD-WAN solution using Cloudbridge. I wasn&amp;#8217;t fortunate enough to make this years Citrix summit in Las Vegas but I enjoyed this demo of it in action, albeit a &amp;#8216;wee&amp;#8217; bit cheesy&amp;#8230;  check it out here:&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;embed-youtube&quot; style=&quot;text-align:center; display: block;&quot;&gt;&lt;iframe loading=&quot;lazy&quot; class=&quot;youtube-player&quot; title=&quot;YouTube video player&quot; width=&quot;640&quot; height=&quot;360&quot; src=&quot;https://www.youtube.com/embed/Ts4b3JJACKI?version=3&amp;#038;rel=1&amp;#038;showsearch=0&amp;#038;showinfo=1&amp;#038;iv_load_policy=1&amp;#038;fs=1&amp;#038;hl=en&amp;#038;autohide=2&amp;#038;wmode=transparent&quot; allowfullscreen=&quot;true&quot; style=&quot;border:0;&quot; sandbox=&quot;allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox&quot;&gt;&lt;/iframe&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+  
+  
+  <item>
+    <title>How to add additional local storage to Xenserver 6.5 post install</title>
+    <link>https://jongalac.github.io/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=41</guid>
+    <pubDate>Tue, 12 Jan 2016 04:45:11 +0000</pubDate>
+    <description>At the tail end of last year I decided to run up a lab for testing Machine Creation Services using Xenserver 6.5 in preparation for a project I had in the pipeline. My lab is currently running vSphere 6 so I decided to nest a Xenserver 6.5 host inside the EXS host. I quickly found […]</description>
+    
+    <content:encoded>
+&lt;p&gt;At the tail end of last year I decided to run up a lab for testing Machine Creation Services using Xenserver 6.5 in preparation for a project I had in the pipeline. My lab is currently running vSphere 6 so I decided to nest a Xenserver 6.5 host inside the EXS host.&lt;/p&gt;
+&lt;p&gt;I quickly found that I required more local storage on the nested host to support my testing&amp;#8230;&lt;/p&gt;
+&lt;p&gt;Here&amp;#8217;s how to do it&amp;#8230;&lt;/p&gt;
+&lt;p&gt;Select the Nested Host (VM) within vSphere / vCenter:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;65&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs1/&quot; data-orig-file=&quot;/assets/media/b0c3f84268f7-xs11.png&quot; data-orig-size=&quot;1178,372&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS1&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/b0c3f84268f7-xs11.png&quot; class=&quot;alignnone size-full wp-image-65&quot; src=&quot;https://jongalac.github.io/assets/media/b0c3f84268f7-xs11.png&quot; alt=&quot;XS1&quot; width=&quot;1178&quot; height=&quot;372&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Edit the Virtual Machine and add an additional vDisk, in this case, I&amp;#8217;ve added a 150GB as shown below:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;77&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs2/&quot; data-orig-file=&quot;/assets/media/2e54f3bade31-xs21.png&quot; data-orig-size=&quot;893,868&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS2&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/2e54f3bade31-xs21.png&quot; class=&quot;alignnone size-full wp-image-77&quot; src=&quot;https://jongalac.github.io/assets/media/2e54f3bade31-xs21.png&quot; alt=&quot;XS2&quot; width=&quot;893&quot; height=&quot;868&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Once the vDisk is added, reboot the VM (Nested Xenserver Host) then login to the Local Commad Shell:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;84&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs3/&quot; data-orig-file=&quot;/assets/media/ee3c094949d5-xs31.png&quot; data-orig-size=&quot;843,652&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS3&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/ee3c094949d5-xs31.png&quot; class=&quot;alignnone size-full wp-image-84&quot; src=&quot;https://jongalac.github.io/assets/media/ee3c094949d5-xs31.png&quot; alt=&quot;XS3&quot; width=&quot;843&quot; height=&quot;652&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;By running &amp;#8216;fdisk -l&amp;#8217; you will see all disks accessible by the host including the recently added, uninitialized volume.&lt;/p&gt;
+&lt;p&gt;Currently active (initialized) disks (sda, sdb &amp;amp; sdc):&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;88&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs4/&quot; data-orig-file=&quot;/assets/media/c0fa826065cd-xs41.png&quot; data-orig-size=&quot;714,480&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS4&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/c0fa826065cd-xs41.png&quot; class=&quot;alignnone size-full wp-image-88&quot; src=&quot;https://jongalac.github.io/assets/media/c0fa826065cd-xs41.png&quot; alt=&quot;XS4&quot; width=&quot;714&quot; height=&quot;480&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Newly added disk (sdd):&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;92&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs5/&quot; data-orig-file=&quot;/assets/media/e7d23141a945-xs51.png&quot; data-orig-size=&quot;795,251&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS5&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/e7d23141a945-xs51.png&quot; class=&quot;alignnone size-full wp-image-92&quot; src=&quot;https://jongalac.github.io/assets/media/e7d23141a945-xs51.png&quot; alt=&quot;XS5&quot; width=&quot;795&quot; height=&quot;251&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;NOTE, If this is the first drive you have added, it will likely enumerate as &amp;#8216;sdb&amp;#8217; (Storage Device B). This is the 4th additional local disk I have added. I&amp;#8217;ve still to confirm but I reckon that&amp;#8217;s why I&amp;#8217;ve got &amp;#8216;sdd&apos;(Storage Device D):&lt;/p&gt;
+&lt;p&gt;Now that the new disk is visible to Xenserver, it must be initialized so that can be used by Logical Volume Manager (LVM). Do this by running:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&amp;#8216;pvcreate /dev/sdd&amp;#8217;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;93&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs6/&quot; data-orig-file=&quot;/assets/media/dc86cddc3ffa-xs61.png&quot; data-orig-size=&quot;649,97&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS6&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/dc86cddc3ffa-xs61.png&quot; class=&quot;alignnone size-full wp-image-93&quot; src=&quot;https://jongalac.github.io/assets/media/dc86cddc3ffa-xs61.png&quot; alt=&quot;XS6&quot; width=&quot;649&quot; height=&quot;97&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Remember! Your newly added volume will likely be &amp;#8216;sdb&amp;#8217; opposed to &amp;#8216;sdd&amp;#8217;!&lt;/p&gt;
+&lt;p&gt;Once the disk has been initialized, we need to create a Xenserver Storage Repository so it can be used by the Xenserver Hypervisor:&lt;/p&gt;
+&lt;p&gt;&amp;#8216;&lt;strong&gt;xe sr-create type=lvm content-type=user device-config:device=/dev/sdb name-label=LS4&amp;#8242; &lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;95&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs7/&quot; data-orig-file=&quot;/assets/media/425b9febde41-xs71.png&quot; data-orig-size=&quot;959,169&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS7&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/425b9febde41-xs71.png&quot; class=&quot;alignnone size-full wp-image-95&quot; src=&quot;https://jongalac.github.io/assets/media/425b9febde41-xs71.png&quot; alt=&quot;XS7&quot; width=&quot;959&quot; height=&quot;169&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;I have chosen to label it &amp;#8216;LS4&amp;#8217; (Local Storage 4) as it&amp;#8217;s the fourth disk I have added.&lt;/p&gt;
+&lt;p&gt;The new, additional local volume should be visible within Xencenter within seconds:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;97&quot; data-permalink=&quot;http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs8/&quot; data-orig-file=&quot;/assets/media/604db2166de3-xs81.png&quot; data-orig-size=&quot;355,469&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;XS8&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/604db2166de3-xs81.png&quot; class=&quot;alignnone size-full wp-image-97&quot; src=&quot;https://jongalac.github.io/assets/media/604db2166de3-xs81.png&quot; alt=&quot;XS8&quot; width=&quot;355&quot; height=&quot;469&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The above process would work in a physical Xenserver host if more local disk was required but I reckon that would be an unlikely scenario&amp;#8230; but who knows in this game&amp;#8230;&lt;/p&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+</channel>
+</rss>

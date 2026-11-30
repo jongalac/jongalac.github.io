@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>Citrix Cloud – Configuring published applications with custom icons – techtalkpro.net</title>
+  <meta name="description" content="I recently helped a customer get going with Citrix Cloud (Virtual Apps and Desktops sevice) and whilst in the process of configuring their published apps they asked for a handful of custom icons. A number of their webapps run using Chrome but they wanted to have a custom icon for the application that was more…">
+  <link rel="canonical" href="https://jongalac.github.io/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/">
+  <meta property="og:title" content="Citrix Cloud – Configuring published applications with custom icons">
+  <meta property="og:description" content="I recently helped a customer get going with Citrix Cloud (Virtual Apps and Desktops sevice) and whilst in the process of configuring their published apps they asked for a handful of custom icons. A…">
+  <meta property="og:url" content="https://jongalac.github.io/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/">
+  
+  <meta property="og:image" content="https://techtalkpro.net/wp-content/uploads/2020/05/ctx-cloud.png">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">16 May 2020</p><h1>Citrix Cloud – Configuring published applications with custom icons</h1>
+<p class="meta">Citrix Cloud · Powershell · Published Apps · Archived article — verify technical guidance against current documentation.</p>
+
+<p>I recently helped a customer get going with Citrix Cloud (Virtual Apps and Desktops sevice) and whilst in the process of configuring their published apps they asked for a handful of custom icons. A number of their webapps run using Chrome but they wanted to have a custom icon for the application that was more relevant, opposed to the standard Chrome icon, this makes for a better look and feel and improved user experience. With Citix Cloud, you only get to choose from the Citrix default icons with no option to upload your own:</p>
+<p><a href="/assets/media/7adb347e7715-default-icons.png"><img data-attachment-id="1831" data-permalink="http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/default-icons/" data-orig-file="/assets/media/7adb347e7715-default-icons.png" data-orig-size="506,282" data-comments-opened="1" data-image-title="default-icons" data-image-description="" data-image-caption="" data-large-file="/assets/media/7adb347e7715-default-icons.png" loading="lazy" class="alignnone wp-image-1831" src="/assets/media/7adb347e7715-default-icons.png" alt="" width="422" height="235" /></a></p>
+<p>Thankfully, with a little help from Powershell, it&#8217;s easily achieved. In this example, we will use <a href="https://grafana.com/" target="_blank" rel="noopener">Grafana </a>which leverages the browser to access configured dashboards.</p>
+<p>It&#8217;s a pretty straight forward setup &#8211; publish Chrome as you normally would with the addition of the command line argument targeting the URL of the application:</p>
+<p><a href="/assets/media/827afdb46ab1-grafanalocation-1.png"><img data-attachment-id="1839" data-permalink="http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/grafanalocation-2/" data-orig-file="/assets/media/827afdb46ab1-grafanalocation-1.png" data-orig-size="755,373" data-comments-opened="1" data-image-title="grafanalocation" data-image-description="" data-image-caption="" data-large-file="/assets/media/827afdb46ab1-grafanalocation-1.png" loading="lazy" class="alignnone wp-image-1839" src="/assets/media/827afdb46ab1-grafanalocation-1.png" alt="" width="488" height="241" /></a></p>
+<p><strong>Tip </strong>&#8211; Typically, published browsers are setup before anything that&#8217;s custom so you can choose to duplicate the application in Studio &gt; Applications to save a little time on the setup, just be sure to rename, group and deliver as required:</p>
+<p><a href="/assets/media/ae71e73cb4de-dupapp.jpg"><img data-attachment-id="1842" data-permalink="http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/dupapp/" data-orig-file="/assets/media/ae71e73cb4de-dupapp.jpg" data-orig-size="884,393" data-comments-opened="1" data-image-title="dupapp" data-image-description="" data-image-caption="" data-large-file="/assets/media/ae71e73cb4de-dupapp.jpg" loading="lazy" class="alignnone wp-image-1842" src="/assets/media/ae71e73cb4de-dupapp.jpg" alt="" width="496" height="220" /></a></p>
+<p>Your target icon must be saved in the correct .ico format, this is not a case of saving the image file as a .ico, use one of the many online converters. I recommend <a href="https://www.icoconverter.com/">icoconverter</a>&#8230;</p>
+<p><a href="/assets/media/521c02a31836-ico-file.png"><img data-attachment-id="1847" data-permalink="http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/ico-file/" data-orig-file="/assets/media/521c02a31836-ico-file.png" data-orig-size="1152,672" data-comments-opened="1" data-image-title="ico-file" data-image-description="" data-image-caption="" data-large-file="/assets/media/521c02a31836-ico-file.png" loading="lazy" class="alignnone wp-image-1847" src="/assets/media/521c02a31836-ico-file.png" alt="" width="769" height="448" /></a></p>
+<p>Choose your custom image, select all sizes (256 pixels is key), select 32 bits for bit depth and convert.</p>
+<p>Place the downloaded image (it should have exported with the .ico extension) in the root the C drive on your domain-joined management box (or wherever you intend on connecting to Citrix Cloud from)</p>
+<p>Now we connect to the Citrix Cloud tenant using the Powershell SDK, if you are not familiar with this process, here are the steps (taken from <a href="https://docs.citrix.com/en-us/citrix-virtual-apps-desktops-service/sdk-api.html">https://docs.citrix.com/en-us/citrix-virtual-apps-desktops-service/sdk-api.html</a>)</p>
+<h3 id="install-and-use-the-remote-powershell-sdk">Install and use the Remote PowerShell SDK</h3>
+<p>Requirements:</p>
+<ul>
+<li>Ensure that PowerShell 3.0 or later is available on the machine.</li>
+<li>If the machine has the Citrix Virtual Apps and Desktops Delivery Controller SDK installed, remove that SDK (from Windows Programs and Features) before installing the Remote PowerShell SDK.</li>
+</ul>
+<p>To install the Remote PowerShell SDK:</p>
+<ol>
+<li>Download the installer: <a href="https://download.apps.cloud.com/CitrixPoshSdk.exe" target="_blank" rel="noopener noreferrer">https://download.apps.cloud.com/CitrixPoshSdk.exe</a>. The package contains both x86 and x64 implementations.</li>
+<li>In the downloaded folder, locate and run the installer.</li>
+<li>Follow the dialogs to complete the installation.</li>
+</ol>
+<p>Installation logs are created in %TEMP%\CitrixLogs\CitrixPoshSdk. Logs can help resolve installation issues.</p>
+<p>Run the Citrix Virtual Apps and Desktops Remote PS SDK on a domain-joined computer within that resource location:</p>
+<ul>
+<li>Open a PowerShell command prompt. You do not need to run as an administrator.</li>
+<li>Add the Citrix snapins: <code class="highlighter-rouge">asnp citrix.*</code>.</li>
+<li>You can explicitly authenticate by using the <code class="highlighter-rouge">Get-XdAuthentication</code> cmdlet. Or, execute your first Citrix Virtual Apps and Desktops PS SDK command, which will prompt you for the same authentication as Get-XdAuthentication.</li>
+<li>To bypass the authentication prompt, you can use the Set-XdCredentials cmdlet to create a default authentication profile, using a Secure Client created in the Citrix Cloud console.</li>
+</ul>
+<p>Once authenticated, run the following Powershell command:</p>
+<pre>$icon=Get-BrokerIcon -FileName "&lt;Location of the .ico file&gt;" |New-BrokerIcon | Select-Object Uid
+Get-BrokerApplication -name "&lt;Name of the published application&gt;" | Set-BrokerApplication -IconUid $icon.Uid</pre>
+<p>Using my Grafana example, it looks like this:</p>
+<pre>$icon=Get-BrokerIcon -FileName "grafana.ico" |New-BrokerIcon | Select-Object Uid
+Get-BrokerApplication -name "IMC Grafana Dashboards" | Set-BrokerApplication -IconUid $icon.Uid</pre>
+<p>Once the command has run, no news is good news&#8230; refresh Studio, Storefront/Workspace and you should be good&#8230;</p>
+<h4><strong>Studio &gt; Applications: </strong></h4>
+<p><a href="/assets/media/db6cdda0a48d-apps-ctx.png"><img data-attachment-id="1825" data-permalink="http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/apps-ctx/" data-orig-file="/assets/media/db6cdda0a48d-apps-ctx.png" data-orig-size="720,252" data-comments-opened="1" data-image-title="apps-ctx" data-image-description="" data-image-caption="" data-large-file="/assets/media/db6cdda0a48d-apps-ctx.png" loading="lazy" class="alignnone  wp-image-1825" src="/assets/media/db6cdda0a48d-apps-ctx.png" alt="" width="503" height="176" /></a></p>
+<h4><strong>Workspace: </strong></h4>
+<p><a href="/assets/media/cb6258e92436-workspace-grafana.png"><img data-attachment-id="1827" data-permalink="http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/workspace-grafana/" data-orig-file="/assets/media/cb6258e92436-workspace-grafana.png" data-orig-size="435,318" data-comments-opened="1" data-image-title="workspace-grafana" data-image-description="" data-image-caption="" data-large-file="/assets/media/cb6258e92436-workspace-grafana.png" loading="lazy" class="alignnone  wp-image-1827" src="/assets/media/cb6258e92436-workspace-grafana.png" alt="" width="498" height="363" /></a></p>
+<p><strong>NOTE</strong> &#8211; The application icon should appear in Studio after a refresh but I&#8217;ve experienced some delays of it showing up in Citrix Workspace, give it 30 mins or so before you go digging.</p>
+<p>If you happen to get a &#8216;CannotReadLocation&#8217; error when running the Powershell command it&#8217;s likely a problem with the file format&#8230; try rerunning the .ico conversion process with a fresh image:</p>
+<p><a href="/assets/media/a377e84f7ae6-graferror.png"><img data-attachment-id="1861" data-permalink="http://techtalkpro.net/2020/05/16/citrix-cloud-configuring-published-applications-with-custom-icons/graferror/" data-orig-file="/assets/media/a377e84f7ae6-graferror.png" data-orig-size="1082,178" data-comments-opened="1" data-image-title="graferror" data-image-description="" data-image-caption="" data-large-file="/assets/media/a377e84f7ae6-graferror.png" loading="lazy" class="alignnone  wp-image-1861" src="/assets/media/a377e84f7ae6-graferror.png" alt="" width="897" height="146" /></a></p>
+<p>I hope this has been of use, cheers!</p>
+<p>&nbsp;</p>
+
+
+
+
+
+<p class="meta">4 historical WordPress likes</p>
+
+
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>

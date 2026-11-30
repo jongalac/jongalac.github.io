@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Data Networking</title>
+  <link>https://jongalac.github.io/category/data-networking/</link>
+  <atom:link href="https://jongalac.github.io/category/data-networking/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>Securing Citrix Netscaler… The basics!</title>
+    <link>https://jongalac.github.io/2016/02/18/securing-citrix-netscaler-the-basics/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=260</guid>
+    <pubDate>Thu, 18 Feb 2016 05:22:30 +0000</pubDate>
+    <description>While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap. After some digging I normally find it’s […]</description>
+    
+    <content:encoded>
+&lt;p&gt;While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap.&lt;/p&gt;
+&lt;p&gt;After some digging I normally find it&amp;#8217;s due to lack of understanding in the product, a disjoint in the handover from the integrator (if installed by a 3rd party), or the project budget was running out and corners were cut. Maybe it went in as a POC and somehow slipped into production as it was &amp;#8216;working&amp;#8217;. It&amp;#8217;s particularly prevalent in businesses where there is an absence of a dedicated network / security team and the senior &amp;#8216;all rounder&amp;#8217; techs manage the routing, switching and firewalls but aren&amp;#8217;t too sure of the mystical box called Netscaler that someone installed at some point.&lt;/p&gt;
+&lt;p&gt;Regardless of the reasons, it must be a least, somewhat secured!&lt;/p&gt;
+&lt;p&gt;Netscaler is an awesome but complex product, unlike it&amp;#8217;s main competitor, the F5 which is modular, the Netscaler is an all in one, unified system, you just need to license the appliance for the features you need. That also explains why the answers vary when you ask, &amp;#8220;What is a Netscaler?&amp;#8221;&lt;/p&gt;
+&lt;p&gt;&amp;#8220;It&amp;#8217;s a secure access gateway&amp;#8221;, &amp;#8220;it&amp;#8217;s a load balancer&amp;#8221;, &amp;#8220;it&amp;#8217;s an application accelerator&amp;#8221;, &amp;#8220;it&amp;#8217;s an SSL offloader&amp;#8221;&amp;#8230; Well, it&amp;#8217;s all of those things and a whole lot more&amp;#8230;&lt;/p&gt;
+&lt;p&gt;Here are 10 tips I&amp;#8217;ve thrown together that will minimize the attack surface and provide some security for your Netscaler implementation. I recommended further securing the Netscaler as per Citrix best practice but these steps will at least get it somewhat secured in around an hour.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;1.Change the default login! Yes, user: nsroot password: nsroot is left in place way too often.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;2. If running a physical appliance (MPX), ensure it&amp;#8217;s physically secured in a comms room with limited access to the front panel &amp;amp; console port.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;3. Configure role-based access security control (RBAC) for the admins and engineers that require access to the device with named accounts for each.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;4. Configure a low system session timeout for the GUI and CLI. This can be done at user / group level but before going that granular, it can be set globally:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GUI: Navigate to System &amp;gt; Settings, click Set global system parameters, and set the ANY Client Idle Time-out (secs) parameter.&lt;/li&gt;
+&lt;li&gt;CLI: At the command prompt, enter the following command:&lt;br /&gt;
+set system parameter -timeout &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;5. Use HTTPS for GUI management access, disable the HTTP access to the GUI management interface. To do so, run the following command:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;gt; set ns ip  -gui SECUREONLY&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;6. Create a 2048-bit RSA private and public key pair and use the keys for HTTPS and SSH to access NetScaler IP address, instead of using the factory provisioned 512-bit RSA private and public key pair.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;7. Patch it! Ensure the latest security patches and known stable firmware are applied.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;8. Ensure it&amp;#8217;s secured by a firewall and that it&amp;#8217;s management IP is not accessible from the internet.&lt;/p&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;9. Configure logging to an external host, there&amp;#8217;s a nice walk through here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;http://support.citrix.com/article/CTX121728&quot; rel=&quot;nofollow&quot;&gt;http://support.citrix.com/article/CTX121728&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style=&quot;padding-left:30px;&quot;&gt;10. Use Access Control Lists (ACLs) so that the Netscaler CLI and GUI is only accessible from controlled management VLANs / network segments.&lt;/p&gt;
+&lt;p&gt;I must stress, you can go much further in securing the Netscaler but the above points are fairly easy to implement and will provide a nice baseline. It should bring some value to those sitting with a wide open, unsecure appliance, and believe me, there&amp;#8217;s plenty of them!&lt;/p&gt;
+&lt;p&gt;Feedback and ideas are welcomed, as always! thanks&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+  
+  
+  <item>
+    <title>GNS3 “Not enough space on flash to store vlan database”</title>
+    <link>https://jongalac.github.io/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=280</guid>
+    <pubDate>Wed, 17 Feb 2016 08:50:32 +0000</pubDate>
+    <description>GNS3 is a great application for practice, training and simulating network designs/changes when you don’t have the luxury of a proper lab or dev environment. I came up against an issue today on a lab I had built for test purposes. I had already done the basic configuration for a bunch of routers, switches and hosts, […]</description>
+    
+    <content:encoded>
+&lt;p&gt;GNS3 is a great application for practice, training and simulating network designs/changes when you don&amp;#8217;t have the luxury of a proper lab or dev environment. I came up against an issue today on a lab I had built for test purposes. I had already done the basic configuration for a bunch of routers, switches and hosts, the issue appeared when I tried to add some VLANs at the core and distribute them using VTP (VLAN Trunking Protocol)&lt;/p&gt;
+&lt;p&gt;Now, I personally would not use VTP in a production environment but that&amp;#8217;s purely my preference, I know plenty of network engineers who run it on their networks without issue. I&amp;#8217;ve just heard way too many horror stories but let&amp;#8217;s shelf that for now&amp;#8230;&lt;/p&gt;
+&lt;p&gt;If you&amp;#8217;re new to GNS3 it can be a little clunky to get going with it so hopefully this helps some others that come across this problem.&lt;/p&gt;
+&lt;p&gt;As shown in figure 1, I tried to add a VLAN (VLAN 10) named &amp;#8216;devops&amp;#8217;. On applying this I got an error to say it was not possible in client mode&amp;#8230; Easy, I&amp;#8217;ll change it to server mode. On running &amp;#8216;vtp server&amp;#8217; I was presented with 2 errors, &amp;#8216;Not enough space on the flash to store the VLAN database&amp;#8217; and then &amp;#8216;No device available&amp;#8217;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;285&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue/&quot; data-orig-file=&quot;/assets/media/b29a23df1947-gns3-issue.png&quot; data-orig-size=&quot;1350,400&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;gns3-issue&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/b29a23df1947-gns3-issue.png&quot; class=&quot;alignnone size-full wp-image-285&quot; src=&quot;https://jongalac.github.io/assets/media/b29a23df1947-gns3-issue.png&quot; alt=&quot;gns3-issue&quot; width=&quot;1350&quot; height=&quot;400&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;I should mention at this point, &amp;#8216;vlan database&amp;#8217; is a deprecated command, VLANs should be configured from privileged exec mode in the global config when using real Cisco kit but GNS3 requires &amp;#8216;vlan database&amp;#8217;.&lt;/p&gt;
+&lt;p&gt;Now, we need to shutdown the affected virtual switch(s) and choose &amp;#8216;configure&amp;#8217; from the right click options as shown in figure 2:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;288&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue2/&quot; data-orig-file=&quot;/assets/media/bdf50e9f1f16-gns3-issue2.png&quot; data-orig-size=&quot;902,835&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;gns3-issue2&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/bdf50e9f1f16-gns3-issue2.png&quot; class=&quot;alignnone  wp-image-288&quot; src=&quot;https://jongalac.github.io/assets/media/bdf50e9f1f16-gns3-issue2.png&quot; alt=&quot;gns3-issue2&quot; width=&quot;494&quot; height=&quot;457&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;I have found that basic configuration items like hostname, banner, interface setup and vty lines etc, are saved (as expected) to the non volatile RAM but any configuration in &amp;#8216;vlan database&amp;#8217; mode is written to, and referenced in flash.&lt;/p&gt;
+&lt;p&gt;The default setting for IOS images in GNS3 for the PCMCIA disks is &amp;#8216;0 MiB&amp;#8217; meaning nothing can be written to storage thus causing the issue at hand.&lt;/p&gt;
+&lt;p&gt;Set this to at least 1 MiB as shown in figure 3:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;287&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue3/&quot; data-orig-file=&quot;/assets/media/560df890b756-gns3-issue3.png&quot; data-orig-size=&quot;652,664&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;gns3-issue3&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/560df890b756-gns3-issue3.png&quot; class=&quot;alignnone  wp-image-287&quot; src=&quot;https://jongalac.github.io/assets/media/560df890b756-gns3-issue3.png&quot; alt=&quot;gns3-issue3&quot; width=&quot;485&quot; height=&quot;494&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Side note: Many seasoned IT Pro&amp;#8217;s have often questioned the difference between MB and MiB, if you are asking the same question, it&amp;#8217;s answered nicely here:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.storelocatorplus.com/the-difference-between-mib-and-mb&quot; target=&quot;_blank&quot;&gt;https://www.storelocatorplus.com/the-difference-between-mib-and-mb&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Now that we have some disk space to write our &amp;#8216;vlan database&amp;#8217; configuration to, we need to power the switch on and run &amp;#8216;erase flash&amp;#8217; from privileged exec mode to initialize it as shown in figure 4:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;286&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue4/&quot; data-orig-file=&quot;/assets/media/1843c1d3e150-gns3-issue4.png&quot; data-orig-size=&quot;1350,577&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;gns3-issue4&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/1843c1d3e150-gns3-issue4.png&quot; class=&quot;alignnone size-full wp-image-286&quot; src=&quot;https://jongalac.github.io/assets/media/1843c1d3e150-gns3-issue4.png&quot; alt=&quot;gns3-issue4&quot; width=&quot;1350&quot; height=&quot;577&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;You can now go ahead and add you VLAN configuration using &amp;#8216;vlan database&amp;#8217; and it should successfully apply without error.&lt;/p&gt;
+&lt;p&gt;As I mentioned earlier, GNS3 is a great tool but it can be a little tricky getting started with it, especially if you are new to networking. There is plenty of decent online resources that will help you along, their forum is also a good support resource:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.gns3.com/community&quot; target=&quot;_blank&quot;&gt;https://www.gns3.com/community&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;I also recommend the GNS3 training course by Keith Barker over at CBT Nuggets:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.cbtnuggets.com/it-training/gns3-definitive-guide&quot; target=&quot;_blank&quot;&gt;https://www.cbtnuggets.com/it-training/gns3-definitive-guide&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Leave a comment if you have anything to ask or add, I&amp;#8217;ll be happy to respond&amp;#8230;&lt;/p&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+</channel>
+</rss>

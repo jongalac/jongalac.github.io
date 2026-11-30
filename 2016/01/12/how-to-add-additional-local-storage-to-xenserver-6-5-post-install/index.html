@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>How to add additional local storage to Xenserver 6.5 post install – techtalkpro.net</title>
+  <meta name="description" content="At the tail end of last year I decided to run up a lab for testing Machine Creation Services using Xenserver 6.5 in preparation for a project I had in the pipeline. My lab is currently running vSphere 6 so I decided to nest a Xenserver 6.5 host inside the EXS host. I quickly found…">
+  <link rel="canonical" href="https://jongalac.github.io/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/">
+  <meta property="og:title" content="How to add additional local storage to Xenserver 6.5 post install">
+  <meta property="og:description" content="At the tail end of last year I decided to run up a lab for testing Machine Creation Services using Xenserver 6.5 in preparation for a project I had in the pipeline. My lab is currently running vSph…">
+  <meta property="og:url" content="https://jongalac.github.io/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/">
+  
+  <meta property="og:image" content="https://techtalkpro.net/wp-content/uploads/2016/01/xs11.png">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">12 January 2016</p><h1>How to add additional local storage to Xenserver 6.5 post install</h1>
+<p class="meta">Citrix · Archived article — verify technical guidance against current documentation.</p>
+
+<p>At the tail end of last year I decided to run up a lab for testing Machine Creation Services using Xenserver 6.5 in preparation for a project I had in the pipeline. My lab is currently running vSphere 6 so I decided to nest a Xenserver 6.5 host inside the EXS host.</p>
+<p>I quickly found that I required more local storage on the nested host to support my testing&#8230;</p>
+<p>Here&#8217;s how to do it&#8230;</p>
+<p>Select the Nested Host (VM) within vSphere / vCenter:</p>
+<p><img loading="lazy" data-attachment-id="65" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs1/" data-orig-file="/assets/media/b0c3f84268f7-xs11.png" data-orig-size="1178,372" data-comments-opened="1" data-image-title="XS1" data-image-description="" data-image-caption="" data-large-file="/assets/media/b0c3f84268f7-xs11.png" class="alignnone size-full wp-image-65" src="/assets/media/b0c3f84268f7-xs11.png" alt="XS1" width="1178" height="372" /></p>
+<p>Edit the Virtual Machine and add an additional vDisk, in this case, I&#8217;ve added a 150GB as shown below:</p>
+<p><img loading="lazy" data-attachment-id="77" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs2/" data-orig-file="/assets/media/2e54f3bade31-xs21.png" data-orig-size="893,868" data-comments-opened="1" data-image-title="XS2" data-image-description="" data-image-caption="" data-large-file="/assets/media/2e54f3bade31-xs21.png" class="alignnone size-full wp-image-77" src="/assets/media/2e54f3bade31-xs21.png" alt="XS2" width="893" height="868" /></p>
+<p>Once the vDisk is added, reboot the VM (Nested Xenserver Host) then login to the Local Commad Shell:</p>
+<p><img loading="lazy" data-attachment-id="84" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs3/" data-orig-file="/assets/media/ee3c094949d5-xs31.png" data-orig-size="843,652" data-comments-opened="1" data-image-title="XS3" data-image-description="" data-image-caption="" data-large-file="/assets/media/ee3c094949d5-xs31.png" class="alignnone size-full wp-image-84" src="/assets/media/ee3c094949d5-xs31.png" alt="XS3" width="843" height="652" /></p>
+<p>By running &#8216;fdisk -l&#8217; you will see all disks accessible by the host including the recently added, uninitialized volume.</p>
+<p>Currently active (initialized) disks (sda, sdb &amp; sdc):</p>
+<p><img loading="lazy" data-attachment-id="88" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs4/" data-orig-file="/assets/media/c0fa826065cd-xs41.png" data-orig-size="714,480" data-comments-opened="1" data-image-title="XS4" data-image-description="" data-image-caption="" data-large-file="/assets/media/c0fa826065cd-xs41.png" class="alignnone size-full wp-image-88" src="/assets/media/c0fa826065cd-xs41.png" alt="XS4" width="714" height="480" /></p>
+<p>Newly added disk (sdd):</p>
+<p><img loading="lazy" data-attachment-id="92" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs5/" data-orig-file="/assets/media/e7d23141a945-xs51.png" data-orig-size="795,251" data-comments-opened="1" data-image-title="XS5" data-image-description="" data-image-caption="" data-large-file="/assets/media/e7d23141a945-xs51.png" class="alignnone size-full wp-image-92" src="/assets/media/e7d23141a945-xs51.png" alt="XS5" width="795" height="251" /></p>
+<p>NOTE, If this is the first drive you have added, it will likely enumerate as &#8216;sdb&#8217; (Storage Device B). This is the 4th additional local disk I have added. I&#8217;ve still to confirm but I reckon that&#8217;s why I&#8217;ve got &#8216;sdd'(Storage Device D):</p>
+<p>Now that the new disk is visible to Xenserver, it must be initialized so that can be used by Logical Volume Manager (LVM). Do this by running:</p>
+<p><strong>&#8216;pvcreate /dev/sdd&#8217;</strong></p>
+<p><img loading="lazy" data-attachment-id="93" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs6/" data-orig-file="/assets/media/dc86cddc3ffa-xs61.png" data-orig-size="649,97" data-comments-opened="1" data-image-title="XS6" data-image-description="" data-image-caption="" data-large-file="/assets/media/dc86cddc3ffa-xs61.png" class="alignnone size-full wp-image-93" src="/assets/media/dc86cddc3ffa-xs61.png" alt="XS6" width="649" height="97" /></p>
+<p>Remember! Your newly added volume will likely be &#8216;sdb&#8217; opposed to &#8216;sdd&#8217;!</p>
+<p>Once the disk has been initialized, we need to create a Xenserver Storage Repository so it can be used by the Xenserver Hypervisor:</p>
+<p>&#8216;<strong>xe sr-create type=lvm content-type=user device-config:device=/dev/sdb name-label=LS4&#8242; </strong></p>
+<p><img loading="lazy" data-attachment-id="95" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs7/" data-orig-file="/assets/media/425b9febde41-xs71.png" data-orig-size="959,169" data-comments-opened="1" data-image-title="XS7" data-image-description="" data-image-caption="" data-large-file="/assets/media/425b9febde41-xs71.png" class="alignnone size-full wp-image-95" src="/assets/media/425b9febde41-xs71.png" alt="XS7" width="959" height="169" /></p>
+<p>I have chosen to label it &#8216;LS4&#8217; (Local Storage 4) as it&#8217;s the fourth disk I have added.</p>
+<p>The new, additional local volume should be visible within Xencenter within seconds:</p>
+<p><img loading="lazy" data-attachment-id="97" data-permalink="http://techtalkpro.net/2016/01/12/how-to-add-additional-local-storage-to-xenserver-6-5-post-install/xs8/" data-orig-file="/assets/media/604db2166de3-xs81.png" data-orig-size="355,469" data-comments-opened="1" data-image-title="XS8" data-image-description="" data-image-caption="" data-large-file="/assets/media/604db2166de3-xs81.png" class="alignnone size-full wp-image-97" src="/assets/media/604db2166de3-xs81.png" alt="XS8" width="355" height="469" /></p>
+<p>The above process would work in a physical Xenserver host if more local disk was required but I reckon that would be an unlikely scenario&#8230; but who knows in this game&#8230;</p>
+<p>&nbsp;</p>
+
+
+
+
+
+
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>

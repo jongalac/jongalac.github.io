@@ -1,0 +1,288 @@
+:root body{font-family:"Source Sans Pro",sans-serif}:root .main-navigation{font-family:"Source Sans Pro",sans-serif}:root .post-content cite{font-family:"Source Sans Pro",sans-serif}:root code, :root kbd, :root pre{font-family:"Source Sans Pro",sans-serif}:root .gallery-caption{font-family:"Source Sans Pro",sans-serif}:root .post-content fieldset legend, :root .widget-content fieldset legend{font-family:"Source Sans Pro",sans-serif}:root .post-content label{font-family:"Source Sans Pro",sans-serif}:root .post-content input, :root .post-content textarea, :root .widget-content input, :root .widget-content textarea{font-family:"Source Sans Pro",sans-serif}:root .post-content input[type="button"], :root .post-content input[type="reset"], :root .post-content input[type="submit"], :root .widget-content input[type="button"], :root .widget-content input[type="reset"], :root .widget-content input[type="submit"]{font-family:"Source Sans Pro",sans-serif}:root .posts .format-link .post-content p{font-family:"Source Sans Pro",sans-serif}:root .posts .format-quote .post-content blockquote{font-family:"Source Sans Pro",sans-serif}:root .posts .format-quote .post-content cite{font-family:"Source Sans Pro",sans-serif}:root .posts .format-status .post-content p{font-family:"Source Sans Pro",sans-serif}:root .posts .format-status .post-content a.more-link{font-family:"Source Sans Pro",sans-serif}:root .single .format-status .post-content{font-family:"Source Sans Pro",sans-serif}:root .comments-title-container, :root #content #menu_widget caption, :root #infinite-footer .container{font-family:"Source Sans Pro",sans-serif}:root .comment-author .fn{font-family:"Source Sans Pro",sans-serif}:root .comment-form input[type="email"], :root .comment-form input[type="text"], :root .comment-form input[type="url"], :root .comment-form textarea, :root div#respond textarea{font-family:"Source Sans Pro",sans-serif}:root .form-submit #submit{font-family:"Source Sans Pro",sans-serif}:root .footer .search-field, :root .wrapper .search-field{font-family:"Source Sans Pro",sans-serif}:root #wp-calendar caption{font-family:"Source Sans Pro",sans-serif}:root #content #menu_widget .updated-at{font-family:"Source Sans Pro",sans-serif}:root .credits p{font-family:"Source Sans Pro",sans-serif}@media (max-width: 1440px){:root .main-navigation li > a, :root .main-navigation li > a{font-family:"Source Sans Pro",sans-serif}}:root .site-title{font-family:"Noto Sans",sans-serif;font-style:normal;font-weight:400}:root .header-search-block .search-field{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .post-header .post-title{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .post-header .post-title em{font-weight:400;font-style:normal}:root .post-content h1, :root .post-content h2, :root .post-content h3, :root .post-content h4, :root .post-content h5, :root .post-content h6{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .post-content h1 em, :root .post-content h2 em, :root .post-content h3 em{font-weight:400;font-style:normal}:root .post-content h1{font-style:normal;font-weight:400}:root .post-content h2{font-style:normal;font-weight:400}:root .post-content h3{font-style:normal;font-weight:400}:root .post-content h4{font-weight:400;font-style:normal}:root .post-content h5{font-weight:400;font-style:normal}:root .post-content h6{font-weight:400;font-style:normal}:root .post-content blockquote{font-weight:400;font-weight:400;font-style:normal}:root .posts .post-content h1{font-style:normal;font-weight:400}:root .posts .post-content h2{font-style:normal;font-weight:400}:root .posts .post-content h3{font-style:normal;font-weight:400}:root .posts .post-content h4{font-style:normal;font-weight:400}:root .posts .post-content h5{font-style:normal;font-weight:400}:root .posts .post-content h6{font-style:normal;font-weight:400}:root .posts .format-link .link-header h2 a{font-weight:400;font-style:normal}:root .posts .format-quote .post-content blockquote > *{font-style:normal;font-weight:400}:root .single .post-title{font-style:normal;font-weight:400}:root .single .format-quote .post-content blockquote > *{font-style:normal;font-weight:400}:root .entry-author .author-title{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .comments-title{font-weight:400;font-family:"Noto Sans",sans-serif;font-style:normal}:root .add-comment-title{font-weight:400;font-style:normal}:root .comment-content h1, :root .comment-content h2, :root .comment-content h3, :root .comment-content h4, :root .comment-content h5, :root .comment-content h6{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .pingbacks-title{font-family:"Noto Sans",sans-serif;font-style:normal;font-weight:400}:root .comment-reply-title{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .author-info h4{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .author-info h5{font-family:"Noto Sans",sans-serif;font-style:normal;font-weight:400}:root .page-title h5{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .page-title h3{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .widget-title{font-family:"Noto Sans",sans-serif;font-weight:400;font-style:normal}:root .footer .widget-title{font-style:normal;font-weight:400}
+
+body.custom-background { background-color: #efefef; }
+
+
+    .header-search-block .search-field::-webkit-input-placeholder {
+        color: rgba(255,255,255,0.7);
+    }
+
+    .header-search-block .search-field:-moz-placeholder {
+        color: rgba(255,255,255,0.7);
+    }
+
+    .header-search-block .search-field::-moz-placeholder {
+        color: rgba(255,255,255,0.7);
+    }
+
+    .header-search-block .search-field:-ms-input-placeholder {
+        color: rgba(255,255,255,0.7);
+    }
+
+    .main-navigation li > a,
+    .main-navigation ul ul a,
+    .main-navigation ul ul ul a,
+    .main-navigation ul ul ul ul a,
+    .main-navigation ul ul ul ul ul a {
+        color: rgba(255,255,255,0.6);
+    }
+
+    .main-navigation li:before {
+        color: rgba(255,255,255,0.3);
+    }
+
+    .main-navigation .has-children > a:after,
+    .main-navigation .menu-item-has-children > a:after,
+    .main-navigation .page_item_has_children > a:after {
+        border-top-color: rgba(255,255,255,0.6);
+    }
+
+    .single .post-meta-container:before,
+    .author-links a {
+        background-color: rgba(255,255,255,0.2);
+    }
+
+    .posts .format-status .post-content p {
+        text-shadow: rgba(0,0,0,0.3);
+    }
+
+    .nav-next a:hover,
+    .nav-previous a:hover,
+    .nav-next a:focus,
+    .nav-previous a:focus,
+    .post-edit-link:hover,
+    .post-edit-link:focus,
+    .single .post-meta p a:hover,
+    .single .post-meta p a:focus {
+        opacity: 0.6;
+    }
+
+    .footer .tagcloud a,
+    .footer .widget_tag_cloud a,
+    .footer .wp_widget_tag_cloud a {
+        background-color: rgba(255,255,255,0.1);
+    }
+
+    .footer #wp-calendar thead th {
+        border-color: rgba(255,255,255,0.2);
+    }
+
+    .rtl #infinite-handle span {
+        border: 0;
+    }
+
+    #infinite-handle span button {
+        background-color: transparent;
+    }
+
+    @media (max-width: 700px) {
+        .single .post-meta {
+            background-color: rgba(255,255,255,0.2);
+        }
+    }
+
+.posts-navigation a,
+        .post .mejs-container.mejs-audio .mejs-controls .mejs-playpause-button button:before,
+        .page .mejs-container.mejs-audio .mejs-controls .mejs-playpause-button button:before,
+        .post .mejs-container.mejs-audio .mejs-controls .mejs-volume-button button:before,
+        .page .mejs-container.mejs-audio .mejs-controls .mejs-volume-button button:before,
+        .post .mejs-container.mejs-audio .mejs-controls .mejs-mute button:before,
+        .page .mejs-container.mejs-audio .mejs-controls .mejs-mute button:before,
+        .post .mejs-container.mejs-audio .mejs-controls .mejs-unmute button:before,
+        .page .mejs-container.mejs-audio .mejs-controls .mejs-unmute button:before,
+        .nav-next a:hover,
+        .nav-previous a:hover,
+        .nav-next a:focus,
+        .nav-previous a:focus,
+        .post-edit-link:hover,
+        .post-edit-link:focus,
+        .single .post-meta p a:hover,
+        .single .post-meta p a:focus,
+        .author-title,
+        .author-bio,
+        .author-info .author-links a { color: #FFFFFF;}
+.single .post-meta p,
+        .single .post-meta p a,
+        .single .post-meta time,
+        .single .post-meta > a,
+        .post-navigation a,
+        .entry-author .author-bio,
+        .author-link:before,
+        .entry-author .author-title,
+        .post .sticky-post i.fa,
+        .page-title { color: #FFFFFF;}
+.footer .widget-content,
+        .footer #wp-calendar,
+        .footer #wp-calendar thead,
+        .footer #wp-calendar tfoot a { color: #ffffff;}
+.footer .widget-content,
+        .footer #wp-calendar,
+        .footer #wp-calendar thead,
+        .footer #wp-calendar tfoot a { color: rgba( 255, 255, 255, 0.6 );}
+.author-link:hover:before,
+        .author-link:focus:before,
+        .author-info .author-links a:hover,
+        .author-info .author-links a:focus,
+        .comment.bypostauthor:after,
+        .tagcloud a:hover,
+        .tagcloud a:focus,
+        .widget_tag_cloud a:hover,
+        .widget_tag_cloud a:focus,
+        .wp_widget_tag_cloud a:hover,
+        .wp_widget_tag_cloud a:focus,
+        .footer .tagcloud a:hover,
+        .footer .tagcloud a:focus,
+        .footer .widget_tag_cloud a:hover,
+        .footer .widget_tag_cloud a:focus,
+        .footer .wp_widget_tag_cloud a:hover,
+        .footer .wp_widget_tag_cloud a:focus,
+        .comment-edit-link:hover:before,
+        .comment-edit-link:focus:before,
+        .comment-reply-link:hover:before,
+        .comment-reply-link:focus:before { color: #3A3A3A;}
+.footer .tagcloud a,
+        .footer .widget_tag_cloud a,
+        .footer .wp_widget_tag_cloud a { color: #FFFFFF;}
+.double-bounce1,
+        .double-bounce2 { background-color: #636363;}
+body,
+        .infinite-container { background-color: #efefef;}
+.posts .post-meta { background-color: #efefef;}
+.posts .post-meta { background-color: rgba( 239, 239, 239, 0.1 );}
+.comment-inner { background-color: #efefef;}
+.comment-inner { background-color: rgba( 239, 239, 239, 0.2 );}
+.comment-edit-link,
+            .comment-reply-link,
+        .comment-form input[type="text"]:focus,
+        .comment-form input[type="email"]:focus,
+        .comment-form input[type="url"]:focus,
+        .comment-form textarea:focus,
+        div#respond textarea:focus,
+        .form-submit #submit,
+        .posts-navigation a,
+        #infinite-handle span,
+        .wrapper .search-field:focus,
+        .author-info .author-links a { background-color: #2b3542;}
+.posts-navigation a:hover,
+        .posts-navigation a:focus,
+        #infinite-handle span:hover,
+        #infinite-handle span:focus { background-color: #161B21;}
+.bg-dark,
+        .bg-graphite { background-color: #1C202B;}
+.main-navigation ul ul li { background-color: #242C37;}
+.main-navigation ul li > ul:before { border-bottom-color: #242C37;}
+.main-navigation ul ul ul li { background-color: #2B3542;}
+.main-navigation ul ul ul ul li,
+        .main-navigation ul ul ul ul ul li { background-color: #2B3542;}
+.footer .widget_search .search-field { background-color: #101118;}
+.footer .search-field:focus { background-color: #2B3542;}
+.footer .widget { border-top-color: #020203;}
+.tagcloud a,
+    .widget_tag_cloud a,
+    .wp_widget_tag_cloud a { background-color: #2B3542;}
+.single .post-meta-container { background-color: #2B3542;}
+.posts .format-aside .post-content,
+        .posts .format-link .post-content,
+        .posts .format-quote .post-content,
+        .posts .format-status .post-content,
+        .post .mejs-container.mejs-audio,
+        .page .mejs-container.mejs-audio { background-color: #2B3542;}
+.post-content input[type="submit"],
+        .post-content input[type="reset"],
+        .post-content input[type="button"],
+        .widget-content input[type="submit"],
+        .widget-content input[type="reset"],
+        .widget-content input[type="button"],
+        .post-content pre { background-color: #2B3542;}
+.post-header .post-title,
+        .post-header .post-title a,
+        .single .format-quote .post-content blockquote > *,
+        .comments-title,
+        .comment-author .fn,
+        .comment-author .fn a,
+        .pingbacks-title,
+        .comment-reply-title { color: #2B3542;}
+.page-title { color: #2B3542;}
+.post .mejs-audio .mejs-controls .mejs-time-rail .mejs-time-total,
+        .page .mejs-audio .mejs-controls .mejs-time-rail .mejs-time-total,
+        .post .sticky-post { background-color: #161B21;}
+.post .sticky-post:after { border-left-color: #161B21;}
+.post .sticky-post:after { border-right-color: #161B21;}
+.post .mejs-audio .mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-total,
+        .page .mejs-audio .mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-total,
+        .post .mejs-audio .mejs-controls .mejs-time-rail .mejs-time-loaded,
+        .page .mejs-audio .mejs-controls .mejs-time-rail .mejs-time-loaded { background-color: #020203;}
+.post-content fieldset legend,
+        .widget-content fieldset legend,
+        .comment.bypostauthor:after,
+        .comment-edit-link:hover,
+        .comment-edit-link:focus,
+        .comment-reply-link:hover,
+        .comment-reply-link:focus,
+        .pingbacklist .pingback a:hover,
+        .pingbacklist .pingback a:focus,
+        .form-submit #submit:hover,
+        .form-submit #submit:focus,
+        .author-link:hover:before,
+        .author-link:focus:before,
+        .author-info .author-links a:hover,
+        .author-info .author-links a:focus,
+        .tagcloud a:hover,
+        .tagcloud a:focus,
+        .widget_tag_cloud a:hover,
+        .widget_tag_cloud a:focus,
+        .wp_widget_tag_cloud a:hover,
+        .wp_widget_tag_cloud a:focus,
+        .footer .tagcloud a:hover,
+        .footer .tagcloud a:focus,
+        .footer .widget_tag_cloud a:hover,
+        .footer .widget_tag_cloud a:focus,
+        .footer .wp_widget_tag_cloud a:hover,
+        .footer .wp_widget_tag_cloud a:focus,
+        .post-content input[type="submit"]:hover,
+        .post-content input[type="submit"]:focus,
+        .post-content input[type="reset"]:hover,
+        .post-content input[type="reset"]:focus,
+        .post-content input[type="button"]:hover,
+        .post-content input[type="button"]:focus,
+        .widget-content input[type="submit"]:hover,
+        .widget-content input[type="submit"]:focus,
+        .widget-content input[type="reset"]:hover,
+        .widget-content input[type="reset"]:focus,
+        .widget-content input[type="button"]:hover,
+        .widget-content input[type="button"]:focus { background-color: #13c4a5;}
+.post .mejs-audio .mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-current,
+        .page .mejs-audio .mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-current,
+        .post .mejs-audio .mejs-controls .mejs-time-rail .mejs-time-current,
+        .page .mejs-audio .mejs-controls .mejs-time-rail .mejs-time-current { background-color: #13C4A5;}
+.entry-author:after { border-left-color: #13C4A5;}
+.entry-author:after { border-right-color: #13C4A5;}
+.entry-author:before { background-color: #13C4A5;}
+body a,
+        body a:hover,
+        body a:focus,
+        .post-header .post-title a:hover,
+        .post-header .post-title a:focus,
+        .posts .post-meta a:hover,
+        .posts .post-meta a:focus,
+        .comment-author .fn a:hover,
+        .comment-author .fn a:focus,
+        .author-info h4 a:hover,
+        .author-info h4 a:focus,
+        #content #menu_widget a,
+        #wp-calendar a,
+        .widget-content ul li:before,
+        .error404 .widget_recent_entries li:before,
+        .widget_flickr #flickr_badge_uber_wrapper a:hover,
+        .widget_flickr #flickr_badge_uber_wrapper a:link,
+        .widget_flickr #flickr_badge_uber_wrapper a:active,
+        .widget_flickr #flickr_badge_uber_wrapper a:visited,
+        #infinite-footer .blog-info a:hover { color: #067D68;}
+.posts .format-link .link-header h2 a, .author-link, .author-link:hover { color: #13C4A5;}
+.site-title a:hover,
+            .site-title a:focus,
+            .jetpack-social-navigation a:hover,
+            .jetpack-social-navigation a:focus { color: #13D6B2;}
+.posts .post-meta a { color: #0EA88C;}
+body .footer a,
+        .footer #wp-calendar a { color: #13C4A5;}

@@ -1,0 +1,30 @@
+.posts { position: relative; }
+.posts [hidden], [hidden] { display: none !important; }
+.posts.is-laid-out .post-container { position: absolute; }
+.posts .post-container { opacity: 1; }
+.posts .featured-media img { width: auto; }
+.archive-sharing { min-height: 128px; }
+.archive-likes { padding-top: 8px; }
+.archive-tweet { border-radius: 10px !important; }
+#search-results { margin: 0 1.5% 1em; }
+@media (max-width: 1000px) {
+  .main-navigation.archive-menu-open { display: block; }
+}
+.archive-sharing {
+  font: 17px Roboto, sans-serif;
+}
+@media (max-width: 700px) {
+  .posts {
+    display: flow-root;
+    padding-top: 25px;
+  }
+  .posts .post-container {
+    float: none;
+  }
+  .posts .post-container:not([hidden]) {
+    margin-top: 25px;
+  }
+  .posts .post-container:nth-child(1 of :not([hidden])) {
+    margin-top: 0;
+  }
+}

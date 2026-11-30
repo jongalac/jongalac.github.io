@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>VMware vCenter IP Change – 503 Service Unavailable – techtalkpro.net</title>
+  <meta name="description" content="One of my clients had endless issues with a problematic vCenter server running on Windows Server 2008R2. I recommended the vCenter appliance (vCenter 6 Update 1) and subsequently got asked to do the work... all went to plan, but I got a call a few weeks later to say it stopped working following a relativity…">
+  <link rel="canonical" href="https://jongalac.github.io/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/">
+  <meta property="og:title" content="VMware vCenter IP Change – 503 Service Unavailable">
+  <meta property="og:description" content="One of my clients had endless issues with a problematic vCenter server running on Windows Server 2008R2. I recommended the vCenter appliance (vCenter 6 Update 1) and subsequently got asked to do th…">
+  <meta property="og:url" content="https://jongalac.github.io/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/">
+  
+  <meta property="og:image" content="https://techtalkpro.net/wp-content/uploads/2016/01/vcenter-error.png">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">08 February 2016</p><h1>VMware vCenter IP Change – 503 Service Unavailable</h1>
+<p class="meta">vcenter · vmware · Archived article — verify technical guidance against current documentation.</p>
+
+<p>One of my clients had endless issues with a problematic vCenter server running on Windows Server 2008R2. I recommended the vCenter appliance (vCenter 6 Update 1) and subsequently got asked to do the work&#8230; all went to plan, but I got a call a few weeks later to say it stopped working following a relativity straight forward migration to different network segment.</p>
+<p>The client actioned an export / import of the vCenter OVA and updated the IP address with one from the new subnet. When trying to access the vCenter via the web to manage their environment they got the following error:</p>
+<p><img loading="lazy" data-attachment-id="148" data-permalink="http://techtalkpro.net/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/vcenter-error/" data-orig-file="/assets/media/5eb850271b14-vcenter-error.png" data-orig-size="1785,199" data-comments-opened="1" data-image-title="vcenter-error" data-image-description="" data-image-caption="" data-large-file="/assets/media/5eb850271b14-vcenter-error.png" class="alignnone size-full wp-image-148" src="/assets/media/5eb850271b14-vcenter-error.png" alt="vcenter-error" width="1785" height="199" /></p>
+<p>I jumped on to take a look and after some digging, I found that host file on the appliance is not updated with the new IP address following the change. To fix this, connect to the appliance using ssh and drop into the shell. If you have issues connecting, make sure ssh and bash are enabled, you can do this by browsing to:</p>
+<p><a href="https://your_vcenter_fqdn:5480" rel="nofollow">https://your_vcenter_fqdn:5480</a></p>
+<p><img loading="lazy" data-attachment-id="197" data-permalink="http://techtalkpro.net/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/vmware1/" data-orig-file="/assets/media/c09999d7548f-vmware1.png" data-orig-size="824,319" data-comments-opened="1" data-image-title="vmware1" data-image-description="" data-image-caption="" data-large-file="/assets/media/c09999d7548f-vmware1.png" class="alignnone size-full wp-image-197" src="/assets/media/c09999d7548f-vmware1.png" alt="vmware1" width="824" height="319" /></p>
+<ul>
+<li>Connect to the appliance using your ssh client of choice</li>
+<li>Drop into the shell by typing &#8216;shell&#8217;</li>
+<li>Now, edit the &#8216;hosts&#8217; file in &#8216;etc&#8217; using VI</li>
+<li>Command &#8211; &#8216;vi /etc/hosts&#8217;</li>
+</ul>
+<p>Rusty with VI? Let me google that for you:</p>
+<p><a href="https://www.cs.colostate.edu/helpdocs/vi.html" rel="nofollow">https://www.cs.colostate.edu/helpdocs/vi.html</a></p>
+<p>Once the IP is updated, give the appliance a reboot.</p>
+<p>If you are still having issues connecting, give all vCenter services a restart,</p>
+<ul>
+<li>Connect to the appliance using your ssh client of choice</li>
+<li>Drop into the shell by typing &#8216;shell&#8217;</li>
+<li>Change directory to bin &#8216;cd/bin&#8217;</li>
+<li>Stop all services &#8216;service-control &#8211;stop &#8211;all&#8217;</li>
+<li>Start all services &#8216;service-control &#8211;start &#8211;all&#8217;</li>
+</ul>
+<p>Now, you should be cooking with gas&#8230;</p>
+
+
+
+
+
+
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>

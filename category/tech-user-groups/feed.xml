@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Tech User Groups</title>
+  <link>https://jongalac.github.io/category/tech-user-groups/</link>
+  <atom:link href="https://jongalac.github.io/category/tech-user-groups/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>VMUG Scotland… A first for me…</title>
+    <link>https://jongalac.github.io/2017/10/27/vmug-scotland-a-first-for-me/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=1584</guid>
+    <pubDate>Thu, 26 Oct 2017 17:51:20 +0000</pubDate>
+    <description>It’s funny… there was a period of my career where VMware was a main focus and I’d spend countless hours implementing, supporting and upgrading the platform but I never found myself attending a VMUG. This wasn’t through lack of interest by any means… just busy, I guess. Now that I’ve gone stagnant with the technology […]</description>
+    
+    <content:encoded>
+&lt;p&gt;It&amp;#8217;s funny&amp;#8230; there was a period of my career where VMware was a main focus and I&amp;#8217;d spend countless hours implementing, supporting and upgrading the platform but I never found myself attending a VMUG. This wasn&amp;#8217;t through lack of interest by any means&amp;#8230; just busy, I guess.&lt;/p&gt;
+&lt;p&gt;Now that I&amp;#8217;ve gone stagnant with the technology and it&amp;#8217;s no longer on my radar I find myself at my first VMUG today, go figure! 🙂&lt;/p&gt;
+&lt;p&gt;The event was held in Edinburgh&amp;#8217;s elegant Surgeon&amp;#8217;s Hall which proved to be a bit of a maze but I managed to make registration with a minute to spare. Unfortunately I couldn&amp;#8217;t hang around all day but the the first half was great. Very well organised with great content around what&amp;#8217;s new and in the pipeline for vSAN, NSX and Data Recovery.&lt;/p&gt;
+&lt;p&gt;My highlight of the day was Chris Wahl&amp;#8217;s talk on his journey to full stack engineering. I&amp;#8217;ve been an avid listener of the Datanauts podcast since it began on PacketPushers a couple of years back and if I&amp;#8217;m honest, seeing his name on the lineup was a clincher for registering  and taking the train through to Edinburgh. Chris talked through his life in tech, from his early beginnings of hacking games from 8 years old, through to his tough gigs like saving us all from the Y2K bug then &amp;#8216;busting&amp;#8217; his way through many of the IT silos &amp;#8211; giving us great insights into the wins and pitfalls of his career.&lt;/p&gt;
+&lt;p&gt;I was fortunate enough to grab some of his time, sip some coffee and talk some tech 🙂&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1662&quot; data-permalink=&quot;http://techtalkpro.net/2017/10/27/vmug-scotland-a-first-for-me/wahl/&quot; data-orig-file=&quot;/assets/media/edc4ee5af364-wahl.jpg&quot; data-orig-size=&quot;1334,1000&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;wahl&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/edc4ee5af364-wahl.jpg&quot; class=&quot;  wp-image-1662 aligncenter&quot; src=&quot;https://jongalac.github.io/assets/media/edc4ee5af364-wahl.jpg&quot; alt=&quot;wahl&quot; width=&quot;448&quot; height=&quot;336&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;For anyone that&amp;#8217;s not been to a Scottish VMUG and has an interest in the technology I&amp;#8217;d definitely recommend it. A well organised event with plenty of friendly people to mingle with and learn from.&lt;/p&gt;
+&lt;p&gt;Get signed up here:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.vmug.com/Join&quot; rel=&quot;nofollow&quot;&gt;https://www.vmug.com/Join&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;And be sure to subscribe the Datanauts podcast:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;http://packetpushers.net/datanauts-podcast/&quot; rel=&quot;nofollow&quot;&gt;http://packetpushers.net/datanauts-podcast/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+</channel>
+</rss>

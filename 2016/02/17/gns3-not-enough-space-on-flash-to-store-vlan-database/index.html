@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>GNS3 “Not enough space on flash to store vlan database” – techtalkpro.net</title>
+  <meta name="description" content="GNS3 is a great application for practice, training and simulating network designs/changes when you don&#39;t have the luxury of a proper lab or dev environment. I came up against an issue today on a lab I had built for test purposes. I had already done the basic configuration for a bunch of routers, switches and hosts,…">
+  <link rel="canonical" href="https://jongalac.github.io/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/">
+  <meta property="og:title" content="GNS3 “Not enough space on flash to store vlan database”">
+  <meta property="og:description" content="GNS3 is a great application for practice, training and simulating network designs/changes when you don’t have the luxury of a proper lab or dev environment. I came up against an issue today o…">
+  <meta property="og:url" content="https://jongalac.github.io/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/">
+  
+  <meta property="og:image" content="https://techtalkpro.net/wp-content/uploads/2016/02/gns3-issue.png">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">17 February 2016</p><h1>GNS3 “Not enough space on flash to store vlan database”</h1>
+<p class="meta">Data Networking · GNS3 · vlan · Archived article — verify technical guidance against current documentation.</p>
+
+<p>GNS3 is a great application for practice, training and simulating network designs/changes when you don&#8217;t have the luxury of a proper lab or dev environment. I came up against an issue today on a lab I had built for test purposes. I had already done the basic configuration for a bunch of routers, switches and hosts, the issue appeared when I tried to add some VLANs at the core and distribute them using VTP (VLAN Trunking Protocol)</p>
+<p>Now, I personally would not use VTP in a production environment but that&#8217;s purely my preference, I know plenty of network engineers who run it on their networks without issue. I&#8217;ve just heard way too many horror stories but let&#8217;s shelf that for now&#8230;</p>
+<p>If you&#8217;re new to GNS3 it can be a little clunky to get going with it so hopefully this helps some others that come across this problem.</p>
+<p>As shown in figure 1, I tried to add a VLAN (VLAN 10) named &#8216;devops&#8217;. On applying this I got an error to say it was not possible in client mode&#8230; Easy, I&#8217;ll change it to server mode. On running &#8216;vtp server&#8217; I was presented with 2 errors, &#8216;Not enough space on the flash to store the VLAN database&#8217; and then &#8216;No device available&#8217;</p>
+<p><img loading="lazy" data-attachment-id="285" data-permalink="http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue/" data-orig-file="/assets/media/b29a23df1947-gns3-issue.png" data-orig-size="1350,400" data-comments-opened="1" data-image-title="gns3-issue" data-image-description="" data-image-caption="" data-large-file="/assets/media/b29a23df1947-gns3-issue.png" class="alignnone size-full wp-image-285" src="/assets/media/b29a23df1947-gns3-issue.png" alt="gns3-issue" width="1350" height="400" /></p>
+<p>I should mention at this point, &#8216;vlan database&#8217; is a deprecated command, VLANs should be configured from privileged exec mode in the global config when using real Cisco kit but GNS3 requires &#8216;vlan database&#8217;.</p>
+<p>Now, we need to shutdown the affected virtual switch(s) and choose &#8216;configure&#8217; from the right click options as shown in figure 2:</p>
+<p><img loading="lazy" data-attachment-id="288" data-permalink="http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue2/" data-orig-file="/assets/media/bdf50e9f1f16-gns3-issue2.png" data-orig-size="902,835" data-comments-opened="1" data-image-title="gns3-issue2" data-image-description="" data-image-caption="" data-large-file="/assets/media/bdf50e9f1f16-gns3-issue2.png" class="alignnone  wp-image-288" src="/assets/media/bdf50e9f1f16-gns3-issue2.png" alt="gns3-issue2" width="494" height="457" /></p>
+<p>I have found that basic configuration items like hostname, banner, interface setup and vty lines etc, are saved (as expected) to the non volatile RAM but any configuration in &#8216;vlan database&#8217; mode is written to, and referenced in flash.</p>
+<p>The default setting for IOS images in GNS3 for the PCMCIA disks is &#8216;0 MiB&#8217; meaning nothing can be written to storage thus causing the issue at hand.</p>
+<p>Set this to at least 1 MiB as shown in figure 3:</p>
+<p><img loading="lazy" data-attachment-id="287" data-permalink="http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue3/" data-orig-file="/assets/media/560df890b756-gns3-issue3.png" data-orig-size="652,664" data-comments-opened="1" data-image-title="gns3-issue3" data-image-description="" data-image-caption="" data-large-file="/assets/media/560df890b756-gns3-issue3.png" class="alignnone  wp-image-287" src="/assets/media/560df890b756-gns3-issue3.png" alt="gns3-issue3" width="485" height="494" /></p>
+<p>Side note: Many seasoned IT Pro&#8217;s have often questioned the difference between MB and MiB, if you are asking the same question, it&#8217;s answered nicely here:</p>
+<p><a href="https://www.storelocatorplus.com/the-difference-between-mib-and-mb" target="_blank">https://www.storelocatorplus.com/the-difference-between-mib-and-mb</a></p>
+<p>Now that we have some disk space to write our &#8216;vlan database&#8217; configuration to, we need to power the switch on and run &#8216;erase flash&#8217; from privileged exec mode to initialize it as shown in figure 4:</p>
+<p><img loading="lazy" data-attachment-id="286" data-permalink="http://techtalkpro.net/2016/02/17/gns3-not-enough-space-on-flash-to-store-vlan-database/gns3-issue4/" data-orig-file="/assets/media/1843c1d3e150-gns3-issue4.png" data-orig-size="1350,577" data-comments-opened="1" data-image-title="gns3-issue4" data-image-description="" data-image-caption="" data-large-file="/assets/media/1843c1d3e150-gns3-issue4.png" class="alignnone size-full wp-image-286" src="/assets/media/1843c1d3e150-gns3-issue4.png" alt="gns3-issue4" width="1350" height="577" /></p>
+<p>You can now go ahead and add you VLAN configuration using &#8216;vlan database&#8217; and it should successfully apply without error.</p>
+<p>As I mentioned earlier, GNS3 is a great tool but it can be a little tricky getting started with it, especially if you are new to networking. There is plenty of decent online resources that will help you along, their forum is also a good support resource:</p>
+<p><a href="https://www.gns3.com/community" target="_blank">https://www.gns3.com/community</a></p>
+<p>I also recommend the GNS3 training course by Keith Barker over at CBT Nuggets:</p>
+<p><a href="https://www.cbtnuggets.com/it-training/gns3-definitive-guide" target="_blank">https://www.cbtnuggets.com/it-training/gns3-definitive-guide</a></p>
+<p>Leave a comment if you have anything to ask or add, I&#8217;ll be happy to respond&#8230;</p>
+<p>&nbsp;</p>
+
+
+
+
+
+<p class="meta">1 historical WordPress like</p>
+
+
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Virtualization</title>
+  <link>https://jongalac.github.io/category/virtualization/</link>
+  <atom:link href="https://jongalac.github.io/category/virtualization/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>How to install the Kaseya VSA Agent on a non-persistent machine</title>
+    <link>https://jongalac.github.io/2017/06/02/how-to-install-the-kaseya-vsa-agent-on-a-non-persistent-machine/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=1454</guid>
+    <pubDate>Fri, 02 Jun 2017 11:26:45 +0000</pubDate>
+    <description>Deploying Kaseya VSA agents to provisioned workstations and servers from a standard image can be a challenge. Using the typical methods result in duplicate GUID’s due to the nature of the technology making it impossible to accurately monitor and report on these types of machines. The following procedure has been tried a tested (successfully) numerous times on Citrix […]</description>
+    
+    <content:encoded>
+&lt;p&gt;Deploying Kaseya VSA agents to provisioned workstations and servers from a standard image can be a challenge. Using the typical methods result in duplicate GUID&amp;#8217;s due to the nature of the technology making it impossible to accurately monitor and report on these types of machines.&lt;/p&gt;
+&lt;p&gt;The following procedure has been tried a tested (successfully) numerous times on Citrix VDI/SBC environments leveraging Provisioning Server and Machine Creation Services. That being said, the process should work on other systems that are non-persistent providing they have a persistent volume where the application files can be placed.&lt;/p&gt;
+&lt;p&gt;The term &amp;#8216;Target Devices&amp;#8217; used throughout this process is what provisioned desktops and servers are called in Citrix Provisioning server. If you are not familiar with Citrix Provisioning server, think of these as being your non-persistent machines that the image is being delivered to.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The first thing we want to do is create an Organisational Unit (OU) where your update / maintenance target device(s) will live.&lt;/li&gt;
+&lt;li&gt;Apply a GPO to the maintenance Organisational Unit (OU) which will stop Kaseya communicating with the master server.&lt;/li&gt;
+&lt;li&gt;Create a new agent package configured to install the agent on the persistent drive, typically, the &amp;#8216;writecache&amp;#8217;.&lt;/li&gt;
+&lt;li&gt;Create a new version and open the master image / vDisk in maintenance mode (read/write)&lt;/li&gt;
+&lt;li&gt;Manually install the package onto the new version making sure the GPO is working which prevents communication with Kaseya (Stopping the agent from connecting to the Kaseya master server which in turn updates the KaseyaD.ini file)&lt;/li&gt;
+&lt;li&gt;Once installed, go into the install location on the persistent drive and scoop out a copy of the folder labelled with the agent ID, this is typically found inside &amp;#8216;Program Files (x86)\Kaseya&amp;#8217; (You will need this for later)&lt;/li&gt;
+&lt;li&gt;Stop the Kaseya services.&lt;/li&gt;
+&lt;li&gt;Delete the following 3 registry keys:&lt;br /&gt;
+&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1481&quot; data-permalink=&quot;http://techtalkpro.net/kaseya-agent-pvs/&quot; data-orig-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; data-orig-size=&quot;1066,683&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;Kaseya-Agent-PVS&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; class=&quot;alignnone size-full wp-image-1481&quot; src=&quot;https://jongalac.github.io/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; alt=&quot;Kaseya-Agent-PVS&quot; width=&quot;1066&quot; height=&quot;683&quot; /&gt;&lt;/li&gt;
+&lt;li&gt;Perform typical cleanup tasks and shutdown the machine.&lt;/li&gt;
+&lt;li&gt;Promote new version to Test/Production.&lt;/li&gt;
+&lt;li&gt;Place the folder that was copied in step 3 into the persistent drive on all target devices that are provisioned from the master image / vDisk (This should be placed in the directory Kaseya expects to find it as configured in step 1 (Regedit can be used to confirm this)&lt;/li&gt;
+&lt;li&gt;Reboot your target devices.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;That&amp;#8217;s it&amp;#8230; you&amp;#8217;re done. Provisioned / non-persistent machines should now report into the Kaseya master server with a unique GUID as do standard machines.&lt;/p&gt;
+&lt;p&gt;If Kaseya services fail to start on target devices it&amp;#8217;s likely due to the application files being in the wrong path on the persistent drive. Confirm the application files are where the should be according to the registry.&lt;/p&gt;
+&lt;p&gt;Very keen to hear how you go. Feedback welcome, thanks&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+</channel>
+</rss>

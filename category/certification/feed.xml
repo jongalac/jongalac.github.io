@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>TechTalkPro – Certification</title>
+  <link>https://jongalac.github.io/category/certification/</link>
+  <atom:link href="https://jongalac.github.io/category/certification/feed/" rel="self" type="application/rss+xml"/>
+  <description>Virtualisation, EUC, cloud computing and emerging technology</description>
+  <language>en-GB</language>
+
+
+
+
+
+
+
+  
+  
+  <item>
+    <title>My first FAIL!</title>
+    <link>https://jongalac.github.io/2018/04/04/my-first-fail/</link>
+    <guid isPermaLink="false">http://techtalkpro.net/?p=1716</guid>
+    <pubDate>Wed, 04 Apr 2018 12:33:45 +0000</pubDate>
+    <description>There’s nothing quite like that short lived ‘buzz’ after walking out a tech exam with a big phat PASS! Back in January however, I came out of the examination room with what’s best described as a ‘stunned stagger’ in place of the more familiar ‘victory swagger’ 🙂 What beat me? Office 365, 70-347 – Enabling […]</description>
+    
+    <content:encoded>
+&lt;p&gt;There’s nothing quite like that short lived ‘buzz’ after walking out a tech exam with a big phat PASS! Back in January however, I came out of the examination room with what’s best described as a ‘stunned stagger’ in place of the more familiar ‘victory swagger’ 🙂&lt;/p&gt;
+&lt;p&gt;What beat me? Office 365, 70-347 – Enabling Office 365 Services. I only missed it by 2 questions but it may have well have been 10 with the amount of guess work I was doing. I knew I wasn’t fully prepared but I thought I had enough knowledge to scrape on through. I felt this way a couple of times in the past and it always worked out, but this time it didn&amp;#8217;t. My Powershell skills are pretty decent but my practical experience around the Skype for Business and SharePoint online modules let me down&amp;#8230; not to mention Staffhub, I got a few questions on that and I was like &amp;#8220;What&amp;#8217;s a Staffhub?&amp;#8221;&amp;#8230; yeah, oh dear&amp;#8230;&lt;/p&gt;
+&lt;p&gt;I managed to comfortably pass 70-347 at the end of March and what a relief that was. Not only did I get the certification, but I can now avoid that walk of shame leaving the test centre, which was quite painful first time around.&lt;/p&gt;
+&lt;p&gt;It will come as no surprise but all it needed was some time and effort. I ran up a couple of O365 E3 trials and got stuck into the practical, making sure I addressed my weaknesses, and got on top of the newer apps and services. I also used the free tutorials by Platform Scholar which I highly recommend for anyone who is thinking of going for the O365 MSCA. Here&amp;#8217;s a link to the channel:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/channel/UCJuU1BAaEeVMTSopVX05Q9g&quot; rel=&quot;nofollow&quot;&gt;https://www.youtube.com/channel/UCJuU1BAaEeVMTSopVX05Q9g&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;They are updated pretty regularly and cover both 70-346, Managing Identities &amp;amp; Requirements and 70-347 and Enabling Office 365 Services, which combined give you the MCSA. More detail on that here:&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.microsoft.com/en-gb/learning/mcsa-office365-certification.aspx&quot; rel=&quot;nofollow&quot;&gt;https://www.microsoft.com/en-gb/learning/mcsa-office365-certification.aspx&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;I&amp;#8217;m taking this failure as positive, as it has eradicated any complacency I had lurking in the system, which should help with the other exams I have lined up for this year. A bunch of Citrix renewals, Architecting Azure Solutions and Windows Server 2016. The fun and learning never ends&amp;#8230;&lt;/p&gt;
+&lt;p&gt;Good luck to anyone taking the exam and feel free to ask any questions, cheers&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+
+
+</content:encoded>
+  </item>
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+</channel>
+</rss>

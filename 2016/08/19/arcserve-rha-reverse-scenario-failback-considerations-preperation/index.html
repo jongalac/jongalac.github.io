@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>Arcserve RHA Reverse Scenario (Failback) Considerations &amp; Preperation – techtalkpro.net</title>
+  <meta name="description" content="Arcserve RHA (Replication &amp; High Availability) is one of the core products within the Arcserve suite. At a glance, the Arceserve solution is made up of 3 key components: Arcserve Backup - Tape Backups Arcserve UDP / D2D - Disk to Disk Arcserve RHA - Replication &amp; High Availability Having years of experience operating &amp;…">
+  <link rel="canonical" href="https://jongalac.github.io/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/">
+  <meta property="og:title" content="Arcserve RHA Reverse Scenario (Failback) Considerations &amp; Preperation">
+  <meta property="og:description" content="Arcserve RHA (Replication &amp; High Availability) is one of the core products within the Arcserve suite. At a glance, the Arceserve solution is made up of 3 key components: Arcserve Backup –…">
+  <meta property="og:url" content="https://jongalac.github.io/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/">
+  
+  <meta property="og:image" content="https://techtalkpro.net/wp-content/uploads/2016/04/rha-overview.png">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">19 August 2016</p><h1>Arcserve RHA Reverse Scenario (Failback) Considerations &amp; Preperation</h1>
+<p class="meta">Arcserve · Business Continuity abd Disaster Recovery · Microsoft · Replication and High Availability · WinPE · Archived article — verify technical guidance against current documentation.</p>
+
+<p>Arcserve RHA (Replication &amp; High Availability) is one of the core products within the Arcserve suite. At a glance, the Arceserve solution is made up of 3 key components:</p>
+<ul>
+<li>Arcserve Backup &#8211; Tape Backups</li>
+<li>Arcserve UDP / D2D &#8211; Disk to Disk</li>
+<li>Arcserve RHA &#8211; Replication &amp; High Availability</li>
+</ul>
+<p>Having years of experience operating &amp; integrating a range of backup solutions including Commvault, TSM, Symantec &amp; Storagecraft, I&#8217;m no stranger to the trials, tribulations, pain points and chores of the &#8216;backup guy&#8217;. With all that in mind, I have found Arcserve to be a simple and robust solution that&#8217;s fit for the enterprise.</p>
+<p>I must say at this point, if you have not used Arcserve in many years and happen to be in the market for a new backup / HA solution, it&#8217;s worth a review as a lot has changed. I mention this as some of my clients who are now in love with the product didn&#8217;t have the fondest of memories from back in the day when its was part of Computer Associates.</p>
+<p>In this this article, I will highlight a couple of a challenges I recently came up against with RHA, particularly the failback process (Reverse Scenario). These potential challenges are subject to environment variables that could affect many implementations of the solution and only really come to light in a failback scenario. I thought it would be good to share this experience with the findings and resolutions so that other engineers can consider this at build time and quickly rectify the issues when a failback is required whether it be test or the real deal.</p>
+<p><strong>Environment Overview:</strong></p>
+<ul>
+<li>Replication of 25 business critical servers from Head Office to Co-location</li>
+<li>Connected via 1Gb dark fibre</li>
+<li>Single backup (UDP/RHA) virtualized host with directly attached storage array (Data Centre / Colo)</li>
+</ul>
+<p><img loading="lazy" data-attachment-id="855" data-permalink="http://techtalkpro.net/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/rha-overview/" data-orig-file="/assets/media/d044e59b42a7-rha-overview.png" data-orig-size="906,232" data-comments-opened="1" data-image-title="RHA &amp;#8211; Overview" data-image-description="" data-image-caption="" data-large-file="/assets/media/d044e59b42a7-rha-overview.png" class="alignnone size-full wp-image-855" src="/assets/media/d044e59b42a7-rha-overview.png" alt="RHA - Overview" width="906" height="232" /></p>
+<p>I have weekly automated testing in place using RHA &#8216;Assured Recovery&#8217;. This boots the replicated VM&#8217;s to confirm they start without issue, I also configured a private network so that further testing at the application layer could be carried out manually on a regular basis. This process is none disruptive as the production servers remain online and are unaffected. Detailed, inbuilt reporting provides and an insight to the protected servers and confirms that they would, or would not correctly failover over in a production incident. In this case the reports and regular manual testing were solid. Happy days&#8230; It&#8217;s also worth noting we successfully completed some live testing (failover &amp; failback) using non critical VM&#8217;s during the implementation and test phase.</p>
+<p><strong>The Problem:</strong></p>
+<p>Following a storage failure in head office (Primary Data Centre), I was forced to initiate a failover of the affected VM&#8217;s residing on the failed LUN. This included a few Citrix Xenapp Application servers and Microsoft Exchange. The failover worked as expected, all affected services were online and fully operational within 15 minutes. Well within the 1 hour SLA.</p>
+<p>Once I confirmed that all of the affected VM&#8217;s were running and stable on Colo infrastructure I got the primary storage issue resolved. This took a day or so but when the LUN was reprovisoned I was ready to failback. This is when some problems started to arise. The smaller VM&#8217;s, that being Xenapp Application servers were in sync using RHA and ready to failback within 4 hours, this was 6 servers with 80GB OS volumes. However, Exchange was taking much longer to sync, it was a bigger VM but something wasn&#8217;t adding up. There was around 500 mailboxes on the server with a total size of around 1TB. Baring in mind that the link back to the production system was 1Gb fibre, I would have expected the resync to complete within around 4 hours. Technically speaking, it&#8217;s possible to push 1TB over a 1Gb link in <del></del>124 minutes but I was making allowances for the other RHA and UDP traffic which would be consuming a fair bit.</p>
+<p>After taking a closer look at the Exchange RHA scenario I noted that it was only getting 3MBps throughput on the resync. This was destined to fail as the recovery process uses a BMR boot image that leverages WinPE. If you are unaware, WinPE has a 72 hour limit before initiating a compulsary reboot. If I let the scenario continue it would take 89 hours to resync meaning it would be unable to complete due to the interruption of the forced WinPE reboot. This posed a problem, even if I manage to resolve the throughput issue for this particular incident, I have other servers in the environment hosting seismic data that are up to 25 TB in size.</p>
+<p>In the next section I&#8217;ll show how to resolve both issues, those being;</p>
+<ul>
+<li>RHA Resync / throughput issue</li>
+<li>WinPE 72 hour reboot issue</li>
+</ul>
+<p><strong>Solution</strong></p>
+<p>RHA Resync / throughput issue</p>
+<p>After restarting the RHA scenario a handful of times I found the poor throughput persisted, I had a dig through the logs to find some references to the RHA autotune function which detects the quality of the LAN/WAN link based on a PING check / RTT delay. Anything below 50Ms is considered to be on a LAN / high performing network, anything above 50Ms is deemed to be a WAN link. There is also a default TCP SendRecieve Window size of 256K, this is not auto-sized by the application but it can be manually set to improve performance. This is the TCP chunk size of the buffer on the sending side, the data will be buffered until the receiving side returns an acknowledgement.</p>
+<p>In this case the link was considered poor due to the high latency and poor bandwidth measurements. The link was still being utilised for incremental disk backups and replication traffic. I revisited the logs and confirmed that each of the autotune calculations were initiated at a time where there was a lot going on which was the cause of the skewed estimates.</p>
+<p>To remedy this I manually set the TCP chunk size to 512k and decreased the TCP streams to 1. This can be done on the following configuration page and configuration file:</p>
+<p><strong>Edit Number of streams: </strong></p>
+<p><img loading="lazy" data-attachment-id="1297" data-permalink="http://techtalkpro.net/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/as2/" data-orig-file="/assets/media/15434334bc90-as2.png" data-orig-size="839,658" data-comments-opened="1" data-image-title="as2" data-image-description="" data-image-caption="" data-large-file="/assets/media/15434334bc90-as2.png" class="alignnone  wp-image-1297" src="/assets/media/15434334bc90-as2.png" alt="as2" width="628" height="492" /></p>
+<p><strong>Edit TCP buffer size: </strong></p>
+<p><img loading="lazy" data-attachment-id="1296" data-permalink="http://techtalkpro.net/2016/08/19/arcserve-rha-reverse-scenario-failback-considerations-preperation/as1/" data-orig-file="/assets/media/3227a3bb6c7c-as1.png" data-orig-size="635,468" data-comments-opened="1" data-image-title="as1" data-image-description="" data-image-caption="" data-large-file="/assets/media/3227a3bb6c7c-as1.png" class="alignnone size-full wp-image-1296" src="/assets/media/3227a3bb6c7c-as1.png" alt="as1" width="635" height="468" /></p>
+<p><strong>WinPE 72 hour reboot issue</strong></p>
+<p>This issue can be resolved by running the Sysinternals command line utility &#8216;PSSuspend.exe&#8217; from inside Windows PE on the VM / Physical machine you are attempting to recover.</p>
+<p><strong>NOTE:</strong> I originally created all of my BMR ISO&#8217;s in 64bit, for the following process to work and for &#8216;PSSuspend.exe&#8217; to successfully run you must use a 32bit BMR ISO. If you only have 64 bit you will need to create a 32bit version using the Windows Automated Installation Kit (WAIK).</p>
+<p><strong>Here are the steps:</strong></p>
+<ol>
+<li>Pull down a copy of &#8216;PSSuspend.exe&#8217; from Technet (<a href="https://technet.microsoft.com/en-us/sysinternals/bb897540.aspx" rel="nofollow">https://technet.microsoft.com/en-us/sysinternals/bb897540.aspx</a>)</li>
+<li>If you are recovering a physical machine, copy the &#8216;PSSuspend.exe&#8217; image to a USB drive. If you are recovering a VM and your Hypervisor platform/version doesn&#8217;t allow USB passthrough you can try attaching a floppy disk drive and copy the &#8216;PSSuspend.exe&#8217; to there.</li>
+<li>Start the command line within WinPE by choosing &#8216;Utilities&#8217; then &#8216;Run&#8217;:</li>
+<li>In the Run dialog box, type CMD and hit Enter or click OK</li>
+<li>In the Command Line Window navigate to the drive/directory where you have &#8216;PSSuspend.exe&#8217;</li>
+<li>Run command “pssuspend.exe winlogon.exe”</li>
+</ol>
+<p>This will prevent automatic WinPE reboot and allow recovery of a full-system that exceeds a duration of 72 hours. If you have any issues executing the command with errors relating to image type confirm you have booted the physical or virtual machine using the 32bit BMR ISO.</p>
+<p><strong>NOTE:</strong> The BMR window will continue to count down to zero but no reboot will occur.</p>
+<p><strong>Summary and Recommendations</strong></p>
+<p>This incident proved to be pretty costly on time and stress levels. Sure, the solution worked and the affected applications (Citrix Xenapp and Exchange) were operational within 15 minutes of a serious failure. However, there was noticeable performance degradation due to the DR infrastructure being inferior to that of the primary (Budget constraints) so it was imperative to get the VM&#8217;s back on to the primary kit asap. Unfortunately this took way to long. If you are running this solution, or planning to, include the following tasks and testing to your plan during build and production with regular testing:</p>
+<ol>
+<li> Ensure you have 32bit BMR&#8217;s for all products (Arcserve Backup, UDP &amp; RHA)</li>
+<li>Download and <span style="text-decoration:underline;"><strong>test</strong></span> the &#8216;PSsuspend.exe&#8217; utility in your environment for physical and virtual workloads</li>
+<li>Consider the re-sync time for every protected server both physical and virtual in the poorest possible network conditions with regard to jitter, latency and bandwidth</li>
+<li>Manually configure the TCP buffer and TCP stream count on your scenarios based on testing from the smallest to largest servers. Do not leave it to &#8216;autotune&#8217;&#8230; she bites&#8230;</li>
+</ol>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+
+
+
+
+
+
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>

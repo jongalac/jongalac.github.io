@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex,nofollow">
+  
+  
+  
+  <title>Seven Deadly… Tools. – techtalkpro.net</title>
+  <meta name="description" content="I have tried, tested and benefited from a plethora of nifty tools over the years. Some good, some bad... and some, well just down right ugly!">
+  <link rel="canonical" href="https://jongalac.github.io/2016/03/30/seven-deadly-tools/">
+  <meta property="og:title" content="Seven Deadly… Tools.">
+  <meta property="og:description" content="I have tried, tested and benefited from a plethora of nifty tools over the years. Some good, some bad… and some, well just down right ugly!">
+  <meta property="og:url" content="https://jongalac.github.io/2016/03/30/seven-deadly-tools/">
+  
+  <meta property="og:image" content="https://techtalkpro.net/wp-content/uploads/2016/03/ad-info-screenshot.png">
+  
+
+<link type="application/atom+xml" rel="alternate" href="https://jongalac.github.io/feed.xml" title="TechTalkPro" />
+<link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="/">TechTalk<span>Pro</span></a><nav><a href="/">Articles</a> <a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article><p class="eyebrow">30 March 2016</p><h1>Seven Deadly… Tools.</h1>
+<p class="meta">System Monitoring · System Tools · Archived article — verify technical guidance against current documentation.</p>
+
+<p>Like most IT Professionals, I have tried, tested and benefited from a plethora of nifty tools over the years. Some good, some bad&#8230; and some, well just down right ugly! Anyway, I have compiled a short list, seven to be exact which are freely available (or at least have a free version) that may be of use to you.</p>
+<p>If you are seasoned IT Pro, the chances are you will be familiar with some but probably not all of these. I have included a short description, use case and download link for each. Hopefully some make it into your array of resources!</p>
+<h2>AD Info:</h2>
+<p>AD Info can be used to query and report on your Active Directory domains by simply pulling info on AD object such as users, computers, groups and printers. You achieve this using 190+ built in queries with the option of creating your own custom queries and reports.</p>
+<p><strong>Use case:</strong> This has came in handy in a number of scenarios, including the on-boarding of new clients, Active Directory health checks / reporting and troubleshooting the likes of permission issues and Active Directory replication consistency.</p>
+<p><a href="http://ad-info-free-edition1.software.informer.com/1.7/" rel="nofollow">http://ad-info-free-edition1.software.informer.com/1.7/</a></p>
+<p><img loading="lazy" data-attachment-id="653" data-permalink="http://techtalkpro.net/2016/03/30/seven-deadly-tools/ad-info-screenshot/" data-orig-file="/assets/media/68fed7d7f2d8-ad-info-screenshot.png" data-orig-size="1185,427" data-comments-opened="1" data-image-title="AD-Info-Screenshot" data-image-description="" data-image-caption="" data-large-file="/assets/media/68fed7d7f2d8-ad-info-screenshot.png" class="alignnone size-full wp-image-653" src="/assets/media/68fed7d7f2d8-ad-info-screenshot.png" alt="AD-Info-Screenshot" width="1185" height="427" /></p>
+<h2><strong>LAN Speed: </strong></h2>
+<p class="p1">A simple but powerful tool for measuring file transfer, hard drive, USB Drive, and Local Area Network (LAN) speeds (wired &amp; wireless). It does this by building a file in memory, then transfers it both ways (without effects of windows file caching) while keeping track of the time, and then does the calculations for you. Simple concept and easy to use.</p>
+<p><strong>Use case: </strong>Use this tool to ensure you are getting the expected throughput on the LAN. I recently had success in finding the cause of poor Citrix profile synchronization. I ran LAN Speed between one of the affected application servers and the target profile server and noticed I wasn&#8217;t getting anywhere near the 1Gb expected transfer rates, it turned out to be a duplex mismatch on a handful of switch ports.</p>
+<p><a href="http://www.totusoft.com/lanspeed1.html" rel="nofollow">http://www.totusoft.com/lanspeed1.html</a></p>
+<p><img loading="lazy" data-attachment-id="655" data-permalink="http://techtalkpro.net/2016/03/30/seven-deadly-tools/lan-speed-screenshot/" data-orig-file="/assets/media/62793b0e3491-lan-speed-screenshot.png" data-orig-size="612,919" data-comments-opened="1" data-image-title="LAN-Speed-Screenshot" data-image-description="" data-image-caption="" data-large-file="/assets/media/62793b0e3491-lan-speed-screenshot.png" class="alignnone  wp-image-655" src="/assets/media/62793b0e3491-lan-speed-screenshot.png" alt="LAN-Speed-Screenshot" width="408" height="613" /></p>
+<h2>SuperPutty:</h2>
+<p class="p1">SuperPuTTY enhances the capabilities of the <span class="s1">PuTTY</span> SSH and Telnet client by allowing you to launch it in multiple tabs. It offers you the possibility to easily manage multiple sessions of PuTTY using a single, comprehensive working environment.</p>
+<p><strong><span style="line-height:1.7;">Use case: </span></strong><span style="line-height:1.7;">Troubleshoot and easily compare multiple configurations from within a single window. </span></p>
+<p><a href="https://github.com/jimradford/superputty" rel="nofollow">https://github.com/jimradford/superputty</a></p>
+<p><img loading="lazy" data-attachment-id="658" data-permalink="http://techtalkpro.net/2016/03/30/seven-deadly-tools/superputty-screenshot/" data-orig-file="/assets/media/a0c6f9f2f3ad-superputty-screenshot.png" data-orig-size="952,716" data-comments-opened="1" data-image-title="Superputty-screenshot" data-image-description="" data-image-caption="" data-large-file="/assets/media/a0c6f9f2f3ad-superputty-screenshot.png" class="alignnone size-full wp-image-658" src="/assets/media/a0c6f9f2f3ad-superputty-screenshot.png" alt="Superputty-screenshot" width="952" height="716" /></p>
+<h2>PingPlotter:</h2>
+<p>PingPlotter helps pinpoint network problems in an intuitive graphical way and continues monitoring connections long-term to further identify issues.</p>
+<p><strong>Use case: </strong>This is my go-to tool for measuring network latency, it&#8217;s quite basic but it normally provides enough information to confirm if the network is at fault or not. I had frequent  headaches with a load of branch sites connected to head office over a site-to-site IPSEC tunnels. A quick report from this was enough to prove the server infrastructure innocent and build a case for an MPLS network as the business network requirements had grown over the course of 12 months.</p>
+<p><a href="https://www.pingplotter.com/" rel="nofollow">https://www.pingplotter.com/</a></p>
+<p><img loading="lazy" data-attachment-id="656" data-permalink="http://techtalkpro.net/2016/03/30/seven-deadly-tools/pinplotter-screenshot/" data-orig-file="/assets/media/4abf455c5295-pinplotter-screenshot.png" data-orig-size="1473,868" data-comments-opened="1" data-image-title="PinPlotter-Screenshot" data-image-description="" data-image-caption="" data-large-file="/assets/media/4abf455c5295-pinplotter-screenshot.png" class="alignnone size-full wp-image-656" src="/assets/media/4abf455c5295-pinplotter-screenshot.png" alt="PinPlotter-Screenshot" width="1473" height="868" /></p>
+<h2>Grafana:</h2>
+<p>Grafana provides a powerful and elegant way to create, explore, and share dashboards and data. It&#8217;s most commonly used for visualizing time series data for Internet infrastructure and application analytics but many use it in other domains including industrial sensors, home automation, weather, and process control.</p>
+<p><strong>Use case: </strong>Grafana could be a slick front end to your existing monitoring solution, it&#8217;s much richer looking than most built in dashboards from &#8216;off the shelf&#8217; products. I have ran it to monitor server infrastructure in short cycle / load testing projects using some other components to complete the temporarily solution. Those being, Centos for the OS, InfluxDB and Telegraf for database services and metric collection . I will try and put together a walk through on the set up soon&#8230; <strong><br />
+</strong></p>
+<p><a href="http://grafana.org/" rel="nofollow">http://grafana.org/</a></p>
+<p><img loading="lazy" data-attachment-id="654" data-permalink="http://techtalkpro.net/2016/03/30/seven-deadly-tools/grafana-screenshot/" data-orig-file="/assets/media/ef20fdfc3099-grafana-screenshot.png" data-orig-size="1117,615" data-comments-opened="1" data-image-title="grafana-screenshot" data-image-description="" data-image-caption="" data-large-file="/assets/media/ef20fdfc3099-grafana-screenshot.png" class="alignnone size-full wp-image-654" src="/assets/media/ef20fdfc3099-grafana-screenshot.png" alt="grafana-screenshot" width="1117" height="615" /></p>
+<h2>vCheck:</h2>
+<p>vCheck (Daily Report) is an awesome Powershell script developed by Alan Renouf of VMware. vCheck produces an HTML report on the status of your vSphere environment.</p>
+<p><strong>Use case: </strong>Configure a daily scheduled task to run vCheck against your vSphere infrastructure, the report can be emailed to the Service Desk / Engineering teams before the start of business so that problems can be resolved early, mitigating impact to service.</p>
+<p><a href="http://www.virtu-al.net/vcheck-pluginsheaders//vcheck//" rel="nofollow">http://www.virtu-al.net/vcheck-pluginsheaders//vcheck//</a></p>
+<p><img loading="lazy" data-attachment-id="659" data-permalink="http://techtalkpro.net/2016/03/30/seven-deadly-tools/vcheck-screenshot/" data-orig-file="/assets/media/7f1f4e3450c4-vcheck-screenshot.png" data-orig-size="1859,807" data-comments-opened="1" data-image-title="vcheck-screenshot" data-image-description="" data-image-caption="" data-large-file="/assets/media/7f1f4e3450c4-vcheck-screenshot.png" class="alignnone size-full wp-image-659" src="/assets/media/7f1f4e3450c4-vcheck-screenshot.png" alt="vcheck-screenshot" width="1859" height="807" /></p>
+<h2>SP_Blitz:</h2>
+<p>SP_Blitz can quickly flag common SQL Server issues in a matter of seconds, it prioritizes the problems with what&#8217;s broken or dangerous giving you a clear view of what needs tackled first. I&#8217;ve never had any issues with SP_Blitz but if you are looking to adopt this, make sure your trial on a dev server before running in a production environment.</p>
+<p><strong>Use case: </strong>SP_Blitz is a great place to start when doing<strong> </strong>SQL server health checks. You can also run it as a scheduled task to automate regular checks on your SQL Server infrastructure and get the heads up before those issues become real problems and affect production services. The following link provides a 5 minute demo from the developer, Brent Ozar.</p>
+<blockquote class="wp-embedded-content" data-secret="aXfcXVUqEf"><p><a href="http://www.brentozar.com/blitz/">sp_Blitz® &#8211; Free SQL Server Health Check Script</a></p></blockquote>
+<p><iframe loading="lazy" class="wp-embedded-content" sandbox="allow-scripts" security="restricted" style="position: absolute; visibility: hidden;" title="&#8220;sp_Blitz® &#8211; Free SQL Server Health Check Script&#8221; &#8212; Brent Ozar Unlimited®" src="http://www.brentozar.com/blitz/embed/#?secret=42qZjms0Bo#?secret=aXfcXVUqEf" data-secret="aXfcXVUqEf" width="500" height="282" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+<p><img loading="lazy" data-attachment-id="657" data-permalink="http://techtalkpro.net/2016/03/30/seven-deadly-tools/sp-blitz-screenshot/" data-orig-file="/assets/media/eadd75338ffb-sp-blitz-screenshot.png" data-orig-size="1526,1064" data-comments-opened="1" data-image-title="sp-blitz-screenshot" data-image-description="" data-image-caption="" data-large-file="/assets/media/eadd75338ffb-sp-blitz-screenshot.png" class="alignnone size-full wp-image-657" src="/assets/media/eadd75338ffb-sp-blitz-screenshot.png" alt="sp-blitz-screenshot" width="1526" height="1064" /></p>
+<p>Go nuts and share&#8230;</p>
+<p>&nbsp;</p>
+
+
+
+
+
+
+
+<section class="archived-comments" id="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">Comments</h2>
+  <ol>
+  
+    <li id="comment-4">
+      <p><strong>Scott D</strong>
+      <a href="#comment-4"><time datetime="2016-04-19T08:45:50">19 April 2016</time></a></p>
+      <p>Angry IP Scanner is also another &quot;must-have&quot; in my toolkit.  http://angryip.org/download/#windows</p>
+    </li>
+  
+    <li id="comment-7">
+      <p><strong>ZoltanZoltan Erszenyi</strong>
+      <a href="#comment-7"><time datetime="2016-05-06T17:02:29">6 May 2016</time></a></p>
+      <p>Great stuff John!</p>
+    </li>
+  
+  </ol>
+</section>
+
+
+</article>
+</main>
+<footer class="wrap">TechTalkPro · Private migration preview · Not approved for publication</footer>
+</body></html>
