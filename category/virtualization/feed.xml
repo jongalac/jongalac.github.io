@@ -2,8 +2,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>TechTalkPro – Virtualization</title>
-  <link>https://jongalac.github.io/category/virtualization/</link>
-  <atom:link href="https://jongalac.github.io/category/virtualization/feed/" rel="self" type="application/rss+xml"/>
+  <link>https://techtalkpro.net/category/virtualization/</link>
+  <atom:link href="https://techtalkpro.net/category/virtualization/feed/" rel="self" type="application/rss+xml"/>
   <description>Virtualisation, EUC, cloud computing and emerging technology</description>
   <language>en-GB</language>
 
@@ -19,7 +19,7 @@
   
   <item>
     <title>How to install the Kaseya VSA Agent on a non-persistent machine</title>
-    <link>https://jongalac.github.io/2017/06/02/how-to-install-the-kaseya-vsa-agent-on-a-non-persistent-machine/</link>
+    <link>https://techtalkpro.net/2017/06/02/how-to-install-the-kaseya-vsa-agent-on-a-non-persistent-machine/</link>
     <guid isPermaLink="false">http://techtalkpro.net/?p=1454</guid>
     <pubDate>Fri, 02 Jun 2017 11:26:45 +0000</pubDate>
     <description>Deploying Kaseya VSA agents to provisioned workstations and servers from a standard image can be a challenge. Using the typical methods result in duplicate GUID’s due to the nature of the technology making it impossible to accurately monitor and report on these types of machines. The following procedure has been tried a tested (successfully) numerous times on Citrix […]</description>
@@ -37,7 +37,7 @@
 &lt;li&gt;Once installed, go into the install location on the persistent drive and scoop out a copy of the folder labelled with the agent ID, this is typically found inside &amp;#8216;Program Files (x86)\Kaseya&amp;#8217; (You will need this for later)&lt;/li&gt;
 &lt;li&gt;Stop the Kaseya services.&lt;/li&gt;
 &lt;li&gt;Delete the following 3 registry keys:&lt;br /&gt;
-&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1481&quot; data-permalink=&quot;http://techtalkpro.net/kaseya-agent-pvs/&quot; data-orig-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; data-orig-size=&quot;1066,683&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;Kaseya-Agent-PVS&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; class=&quot;alignnone size-full wp-image-1481&quot; src=&quot;https://jongalac.github.io/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; alt=&quot;Kaseya-Agent-PVS&quot; width=&quot;1066&quot; height=&quot;683&quot; /&gt;&lt;/li&gt;
+&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;1481&quot; data-permalink=&quot;http://techtalkpro.net/kaseya-agent-pvs/&quot; data-orig-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; data-orig-size=&quot;1066,683&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;Kaseya-Agent-PVS&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; class=&quot;alignnone size-full wp-image-1481&quot; src=&quot;https://techtalkpro.net/assets/media/b76c23bea90d-kaseya-agent-pvs.png&quot; alt=&quot;Kaseya-Agent-PVS&quot; width=&quot;1066&quot; height=&quot;683&quot; /&gt;&lt;/li&gt;
 &lt;li&gt;Perform typical cleanup tasks and shutdown the machine.&lt;/li&gt;
 &lt;li&gt;Promote new version to Test/Production.&lt;/li&gt;
 &lt;li&gt;Place the folder that was copied in step 3 into the persistent drive on all target devices that are provisioned from the master image / vDisk (This should be placed in the directory Kaseya expects to find it as configured in step 1 (Regedit can be used to confirm this)&lt;/li&gt;

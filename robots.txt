@@ -1,4 +1,5 @@
 User-agent: *
 
-Disallow: /
+Disallow:
+Sitemap: https://techtalkpro.net/sitemap.xml
 

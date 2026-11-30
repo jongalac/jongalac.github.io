@@ -2,8 +2,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>TechTalkPro – vcenter</title>
-  <link>https://jongalac.github.io/category/vcenter/</link>
-  <atom:link href="https://jongalac.github.io/category/vcenter/feed/" rel="self" type="application/rss+xml"/>
+  <link>https://techtalkpro.net/category/vcenter/</link>
+  <atom:link href="https://techtalkpro.net/category/vcenter/feed/" rel="self" type="application/rss+xml"/>
   <description>Virtualisation, EUC, cloud computing and emerging technology</description>
   <language>en-GB</language>
 
@@ -28,7 +28,7 @@
   
   <item>
     <title>VMware vCenter IP Change – 503 Service Unavailable</title>
-    <link>https://jongalac.github.io/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/</link>
+    <link>https://techtalkpro.net/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/</link>
     <guid isPermaLink="false">http://techtalkpro.net/?p=146</guid>
     <pubDate>Mon, 08 Feb 2016 10:31:56 +0000</pubDate>
     <description>One of my clients had endless issues with a problematic vCenter server running on Windows Server 2008R2. I recommended the vCenter appliance (vCenter 6 Update 1) and subsequently got asked to do the work… all went to plan, but I got a call a few weeks later to say it stopped working following a relativity […]</description>
@@ -36,10 +36,10 @@
     <content:encoded>
 &lt;p&gt;One of my clients had endless issues with a problematic vCenter server running on Windows Server 2008R2. I recommended the vCenter appliance (vCenter 6 Update 1) and subsequently got asked to do the work&amp;#8230; all went to plan, but I got a call a few weeks later to say it stopped working following a relativity straight forward migration to different network segment.&lt;/p&gt;
 &lt;p&gt;The client actioned an export / import of the vCenter OVA and updated the IP address with one from the new subnet. When trying to access the vCenter via the web to manage their environment they got the following error:&lt;/p&gt;
-&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;148&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/vcenter-error/&quot; data-orig-file=&quot;/assets/media/5eb850271b14-vcenter-error.png&quot; data-orig-size=&quot;1785,199&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;vcenter-error&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/5eb850271b14-vcenter-error.png&quot; class=&quot;alignnone size-full wp-image-148&quot; src=&quot;https://jongalac.github.io/assets/media/5eb850271b14-vcenter-error.png&quot; alt=&quot;vcenter-error&quot; width=&quot;1785&quot; height=&quot;199&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;148&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/vcenter-error/&quot; data-orig-file=&quot;/assets/media/5eb850271b14-vcenter-error.png&quot; data-orig-size=&quot;1785,199&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;vcenter-error&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/5eb850271b14-vcenter-error.png&quot; class=&quot;alignnone size-full wp-image-148&quot; src=&quot;https://techtalkpro.net/assets/media/5eb850271b14-vcenter-error.png&quot; alt=&quot;vcenter-error&quot; width=&quot;1785&quot; height=&quot;199&quot; /&gt;&lt;/p&gt;
 &lt;p&gt;I jumped on to take a look and after some digging, I found that host file on the appliance is not updated with the new IP address following the change. To fix this, connect to the appliance using ssh and drop into the shell. If you have issues connecting, make sure ssh and bash are enabled, you can do this by browsing to:&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://your_vcenter_fqdn:5480&quot; rel=&quot;nofollow&quot;&gt;https://your_vcenter_fqdn:5480&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;197&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/vmware1/&quot; data-orig-file=&quot;/assets/media/c09999d7548f-vmware1.png&quot; data-orig-size=&quot;824,319&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;vmware1&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/c09999d7548f-vmware1.png&quot; class=&quot;alignnone size-full wp-image-197&quot; src=&quot;https://jongalac.github.io/assets/media/c09999d7548f-vmware1.png&quot; alt=&quot;vmware1&quot; width=&quot;824&quot; height=&quot;319&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&quot;lazy&quot; data-attachment-id=&quot;197&quot; data-permalink=&quot;http://techtalkpro.net/2016/02/08/vmware-vcenter-ip-change-503-service-unavailable/vmware1/&quot; data-orig-file=&quot;/assets/media/c09999d7548f-vmware1.png&quot; data-orig-size=&quot;824,319&quot; data-comments-opened=&quot;1&quot; data-image-title=&quot;vmware1&quot; data-image-description=&quot;&quot; data-image-caption=&quot;&quot; data-large-file=&quot;/assets/media/c09999d7548f-vmware1.png&quot; class=&quot;alignnone size-full wp-image-197&quot; src=&quot;https://techtalkpro.net/assets/media/c09999d7548f-vmware1.png&quot; alt=&quot;vmware1&quot; width=&quot;824&quot; height=&quot;319&quot; /&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Connect to the appliance using your ssh client of choice&lt;/li&gt;
 &lt;li&gt;Drop into the shell by typing &amp;#8216;shell&amp;#8217;&lt;/li&gt;

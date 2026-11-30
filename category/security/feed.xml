@@ -2,8 +2,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>TechTalkPro – Security</title>
-  <link>https://jongalac.github.io/category/security/</link>
-  <atom:link href="https://jongalac.github.io/category/security/feed/" rel="self" type="application/rss+xml"/>
+  <link>https://techtalkpro.net/category/security/</link>
+  <atom:link href="https://techtalkpro.net/category/security/feed/" rel="self" type="application/rss+xml"/>
   <description>Virtualisation, EUC, cloud computing and emerging technology</description>
   <language>en-GB</language>
 
@@ -25,7 +25,7 @@
   
   <item>
     <title>Securing Citrix Netscaler… The basics!</title>
-    <link>https://jongalac.github.io/2016/02/18/securing-citrix-netscaler-the-basics/</link>
+    <link>https://techtalkpro.net/2016/02/18/securing-citrix-netscaler-the-basics/</link>
     <guid isPermaLink="false">http://techtalkpro.net/?p=260</guid>
     <pubDate>Thu, 18 Feb 2016 05:22:30 +0000</pubDate>
     <description>While there is an abundance of best practices and white papers on how to secure your Netscaler, I come across many implementations that are worryingly insecure. Whenever I highlight this with the IT Manager, engineering or the security team they are naturally keen to plug these holes asap. After some digging I normally find it’s […]</description>

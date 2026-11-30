@@ -2,8 +2,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>TechTalkPro – Office 365</title>
-  <link>https://jongalac.github.io/category/office-365/</link>
-  <atom:link href="https://jongalac.github.io/category/office-365/feed/" rel="self" type="application/rss+xml"/>
+  <link>https://techtalkpro.net/category/office-365/</link>
+  <atom:link href="https://techtalkpro.net/category/office-365/feed/" rel="self" type="application/rss+xml"/>
   <description>Virtualisation, EUC, cloud computing and emerging technology</description>
   <language>en-GB</language>
 
@@ -17,7 +17,7 @@
   
   <item>
     <title>My first FAIL!</title>
-    <link>https://jongalac.github.io/2018/04/04/my-first-fail/</link>
+    <link>https://techtalkpro.net/2018/04/04/my-first-fail/</link>
     <guid isPermaLink="false">http://techtalkpro.net/?p=1716</guid>
     <pubDate>Wed, 04 Apr 2018 12:33:45 +0000</pubDate>
     <description>There’s nothing quite like that short lived ‘buzz’ after walking out a tech exam with a big phat PASS! Back in January however, I came out of the examination room with what’s best described as a ‘stunned stagger’ in place of the more familiar ‘victory swagger’ 🙂 What beat me? Office 365, 70-347 – Enabling […]</description>
